@@ -3303,6 +3303,31 @@ body.night-mode .ww-card-del { color: #ff9c9c; border-color: rgba(255,130,130,0.
   .ww-form-row { grid-template-columns: 1fr; }
   .ww-shell, .gift-card-shell { padding: 2rem 1.35rem; }
 }
+
+/* ══ EXTRA SURPRISES ══ */
+.fun-section { max-width: 620px; margin: 0 auto; padding: 3.5rem 1.2rem; text-align: center; }
+.fun-intro { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.1rem; color: var(--dim); margin: 0.6rem 0 1.6rem; }
+.fun-btn { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--rose);
+  background: rgba(194,99,122,0.1); border: 1px solid rgba(194,99,122,0.45); border-radius: 30px; padding: 0.75rem 1.4rem; cursor: pointer; }
+#micBtn { display: block; margin: 0.8rem auto; }
+#micStatus { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--dim); min-height: 1.4em; text-align: center; }
+.ow-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
+.ow-env { background: var(--card-bg); color: var(--text); border: 1px solid rgba(194,99,122,0.3); border-radius: 14px; padding: 1.2rem 0.6rem;
+  cursor: pointer; font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-style: italic; }
+.ow-env span { display: block; font-size: 1.8rem; font-style: normal; margin-bottom: 0.4rem; }
+#owModal { position: fixed; inset: 0; z-index: 99990; display: none; align-items: center; justify-content: center; padding: 1.2rem; background: rgba(30,10,20,0.6); }
+#owModal.open { display: flex; }
+.ow-paper { background: var(--card-bg); color: var(--text); border-radius: 18px; padding: 2rem 1.5rem; max-width: 380px; width: 100%; text-align: center; }
+#owTitle { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--rose); margin-bottom: 1rem; }
+#owText { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; line-height: 1.6; margin-bottom: 1.4rem; }
+#balloonArea { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem 0.5rem; justify-items: center; }
+.balloon { width: 70px; height: 88px; border: 0; cursor: pointer; border-radius: 50% 50% 50% 50% / 46% 46% 54% 54%; position: relative;
+  margin-bottom: 34px; animation: bob 3s ease-in-out infinite alternate; font-size: 1.3rem; }
+.balloon::after { content: ''; position: absolute; left: 50%; top: 100%; width: 1px; height: 34px; background: var(--dim); }
+.balloon.popped { visibility: hidden; }
+@keyframes bob { from { transform: translateY(-6px); } to { transform: translateY(8px); } }
+#balloonMsg { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-style: italic; min-height: 3.2em; margin: 0.6rem 0 1rem; }
+#certCanvas { width: 100%; height: auto; border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,0.15); margin: 0 0 1.2rem; display: none; }
 </style>
 </head>
 <body>
@@ -3840,6 +3865,8 @@ body.night-mode .ww-card-del { color: #ff9c9c; border-color: rgba(255,130,130,0.
     <canvas id="cakeCanvas" width="380" height="300"></canvas>
     <div class="cake-progress" id="cakeProgress">✨ Tap the cake to send your wishes!</div>
     <div id="cakeBlownMsg">🎉 All 23 wishes sent to the universe, Quark! Move over the candles to swirl the magic smoke ✨</div>
+    <button type="button" class="fun-btn" id="micBtn" onclick="startBlow()">🎤 Blow them out for real</button>
+    <div id="micStatus" aria-live="polite"></div>
     <button type="button" id="cakeRelightBtn" onclick="relightCake()">🔥 Relight 23 Candles</button>
   </div>
 
@@ -3922,6 +3949,13 @@ body.night-mode .ww-card-del { color: #ff9c9c; border-color: rgba(255,130,130,0.
   </div>
 </div>
 
+<!-- ══ OPEN WHEN LETTERS ══ -->
+<section class="fun-section">
+  <div class="section-label">Open When... 💌</div>
+  <p class="fun-intro">Little notes to keep for later.</p>
+  <div class="ow-grid" id="owGrid"></div>
+</section>
+
 <!-- ══ MINI QUIZ ══ -->
 <div class="quiz-section">
   <div class="section-label">How Well Do I Know Quark? 🧠</div>
@@ -3939,6 +3973,15 @@ body.night-mode .ww-card-del { color: #ff9c9c; border-color: rgba(255,130,130,0.
     <button class="quiz-retry" onclick="startQuiz()">Play Again ↺</button>
   </div>
 </div>
+
+<!-- ══ BALLOON POP ══ -->
+<section class="fun-section">
+  <div class="section-label">Pop A Balloon 🎈</div>
+  <p class="fun-intro">Each one hides something good about you.</p>
+  <div id="balloonArea"></div>
+  <div id="balloonMsg" aria-live="polite"></div>
+  <button type="button" class="fun-btn" onclick="buildBalloons()">↺ New balloons</button>
+</section>
 
 <!-- ══ MOST LOVED PERSONS ══ -->
 <div class="loved-section">
@@ -4236,6 +4279,14 @@ body.night-mode .ww-card-del { color: #ff9c9c; border-color: rgba(255,130,130,0.
   </div>
 </section>
 
+<!-- ══ BIRTHDAY CERTIFICATE ══ -->
+<section class="fun-section">
+  <div class="section-label">An Official Award 🏆</div>
+  <p class="fun-intro">The committee has reached a decision.</p>
+  <canvas id="certCanvas" width="1200" height="850" role="img" aria-label="Certificate: Best Friend of the Year, awarded to Riona Quark"></canvas>
+  <button type="button" class="fun-btn" id="certBtn" onclick="showCertificate()">🏅 Claim your award</button>
+</section>
+
 <!-- QUOTE STRIP -->
 <div class="quote-strip">
   <p>"The boldest hearts are the ones that loved fully, got hurt, and still chose to bloom anyway."</p>
@@ -4274,6 +4325,15 @@ body.night-mode .ww-card-del { color: #ff9c9c; border-color: rgba(255,130,130,0.
   <div class="lb-caption-box">
     <div class="lb-caption-tag" id="lbTag">✦ memory ✦</div>
     <div class="lb-caption-text" id="lbCaption"></div>
+  </div>
+</div>
+
+<!-- ══ OPEN WHEN MODAL ══ -->
+<div id="owModal" role="dialog" aria-modal="true" aria-labelledby="owTitle" onclick="if(event.target===this) closeLetter()">
+  <div class="ow-paper">
+    <div id="owTitle"></div>
+    <div id="owText"></div>
+    <button type="button" class="fun-btn" onclick="closeLetter()">Close</button>
   </div>
 </div>
 
@@ -6811,6 +6871,156 @@ function closeFireworksShow() {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && fwRunning) closeFireworksShow();
 });
+
+/* ══════════════════════════════════════════
+   BLOW OUT CANDLES WITH THE MIC
+══════════════════════════════════════════ */
+let micStream = null, micAudio = null, micTimer = null;
+function stopBlow(message) {
+  clearInterval(micTimer); micTimer = null;
+  if (micStream) micStream.getTracks().forEach(t => t.stop());
+  if (micAudio) micAudio.close().catch(() => {});
+  micStream = micAudio = null;
+  document.getElementById('micBtn').disabled = false;
+  document.getElementById('micStatus').textContent = message || '';
+}
+async function startBlow() {
+  const status = document.getElementById('micStatus');
+  const btn = document.getElementById('micBtn');
+  if (blownCandles.size === TOTAL_CANDLES) relightCake();
+  if (musicPlaying) toggleMusic(); // the music box would be picked up by the mic
+  btn.disabled = true;
+  status.textContent = 'Allow the microphone...';
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    micAudio = new AudioCtx();
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    await micAudio.resume();
+    const analyser = micAudio.createAnalyser();
+    analyser.fftSize = 1024;
+    micAudio.createMediaStreamSource(micStream).connect(analyser);
+    const data = new Uint8Array(analyser.fftSize);
+    let ticks = 0, base = 0, loud = 0;
+    status.textContent = 'Get ready...';
+    micTimer = setInterval(() => {
+      analyser.getByteTimeDomainData(data);
+      let sum = 0;
+      for (const v of data) sum += ((v - 128) / 128) ** 2;
+      const level = Math.sqrt(sum / data.length);
+      ticks++;
+      if (ticks <= 10) { base += level / 10; return; } // measure room noise first
+      if (ticks === 11) status.textContent = '🌬️ Now blow into the mic!';
+      loud = level > Math.min(0.4, Math.max(0.12, base * 3)) ? loud + 1 : 0;
+      if (loud >= 4) { stopBlow('Whoosh! 🎉'); onCakeTap(); }
+      else if (blownCandles.size === TOTAL_CANDLES) stopBlow();
+      else if (ticks > 200) stopBlow('No blow heard. Try again, or just tap the cake.');
+    }, 50);
+  } catch (e) {
+    stopBlow('Mic not available. Tap the cake instead 🎂');
+  }
+}
+
+/* ══════════════════════════════════════════
+   OPEN WHEN LETTERS
+══════════════════════════════════════════ */
+const OPEN_WHEN = [
+  ['🌧️', "you're sad", "Bad days don't get to decide who you are. You've come through storms before and still bloomed. Drink some water, be gentle with yourself, and call one of us."],
+  ['🫶', 'you miss us', "We're probably missing you too. Send a silly photo or a voice note. No reason needed."],
+  ['✨', 'you doubt yourself', "You're stronger than the voice telling you otherwise. Think of everything you once thought you couldn't get through. You did."],
+  ['😂', 'you need a laugh', "Reminder: you're named after a particle so small nobody can see it on its own. Still somehow the loudest one in our hearts. ⚛️"]
+];
+function buildLetters() {
+  const grid = document.getElementById('owGrid');
+  OPEN_WHEN.forEach(([icon, when, note]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ow-env';
+    b.innerHTML = `<span>${icon}</span>Open when ${when}`;
+    b.onclick = () => {
+      document.getElementById('owTitle').textContent = `Open when ${when}`;
+      document.getElementById('owText').textContent = note;
+      document.getElementById('owModal').classList.add('open');
+    };
+    grid.appendChild(b);
+  });
+}
+function closeLetter() { document.getElementById('owModal').classList.remove('open'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLetter(); });
+
+/* ══════════════════════════════════════════
+   BALLOON POP
+══════════════════════════════════════════ */
+const BALLOON_REASONS = [
+  'Your laugh is joy with a face. 🌸',
+  'You make every place feel like home. 🏡',
+  'You light up lives, not just rooms. 💛',
+  'You love without holding back. 🌙',
+  'You keep blooming, even after storms. 🌷',
+  'You are one of a kind, rarest particle. ⚛️'
+];
+const BALLOON_COLORS = ['#c2637a','#e8a0b0','#c9943a','#b48ac9','#7fb5c9','#e58b73'];
+function buildBalloons() {
+  const area = document.getElementById('balloonArea');
+  const msg = document.getElementById('balloonMsg');
+  area.innerHTML = '';
+  msg.textContent = 'Tap a balloon!';
+  let left = BALLOON_REASONS.length;
+  BALLOON_REASONS.forEach((reason, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'balloon';
+    b.style.background = BALLOON_COLORS[i];
+    b.style.animationDelay = (-i * 0.6) + 's';
+    b.setAttribute('aria-label', 'Pop balloon ' + (i + 1));
+    b.onclick = () => {
+      b.classList.add('popped');
+      msg.textContent = reason;
+      playSoftChime(523 + i * 60);
+      if (--left === 0) launchConfetti();
+    };
+    area.appendChild(b);
+  });
+}
+
+/* ══════════════════════════════════════════
+   BIRTHDAY CERTIFICATE
+══════════════════════════════════════════ */
+function drawCertificate() {
+  const c = document.getElementById('certCanvas');
+  const x = c.getContext('2d');
+  x.fillStyle = '#fffef9'; x.fillRect(0, 0, 1200, 850);
+  x.strokeStyle = '#c9943a'; x.lineWidth = 12; x.strokeRect(30, 30, 1140, 790);
+  x.lineWidth = 2; x.strokeRect(52, 52, 1096, 746);
+  x.textAlign = 'center';
+  const line = (text, y, font, color) => { x.font = font; x.fillStyle = color; x.fillText(text, 600, y, 1040); };
+  const serif = "'Cormorant Garamond', serif";
+  line('🏆', 160, '80px serif', '#c9943a');
+  line('CERTIFICATE OF AWESOMENESS', 235, "28px 'DM Mono', monospace", '#9a7e84');
+  line('Best Friend of the Year', 345, `italic 600 78px ${serif}`, '#c2637a');
+  line('proudly awarded to', 420, `italic 32px ${serif}`, '#9a7e84');
+  line('Riona Quark ⚛️', 510, `600 72px ${serif}`, '#3a2a2e');
+  line('for outstanding laughing, fearless loving,', 590, `32px ${serif}`, '#3a2a2e');
+  line('and being the rarest particle in the known universe.', 635, `32px ${serif}`, '#3a2a2e');
+  line('May 9  ·  Signed, Your People 🌸', 740, `italic 30px ${serif}`, '#9a7e84');
+}
+async function showCertificate() {
+  const c = document.getElementById('certCanvas');
+  const btn = document.getElementById('certBtn');
+  if (c.style.display === 'block') {
+    const a = document.createElement('a');
+    a.download = 'Riona-Best-Friend-Award.png';
+    a.href = c.toDataURL('image/png');
+    a.click();
+    return;
+  }
+  try { await document.fonts.ready; } catch (e) {}
+  drawCertificate();
+  c.style.display = 'block';
+  btn.textContent = '⬇ Download certificate';
+  launchConfetti();
+}
+buildLetters();
+buildBalloons();
 
 </script>
 
