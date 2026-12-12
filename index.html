@@ -8200,5 +8200,54 @@ buildBalloons();
 try{history.scrollRestoration='manual';}catch(e){}
 (function(){const t=()=>window.scrollTo(0,0);t();addEventListener('load',()=>{t();setTimeout(t,60);setTimeout(t,400);});addEventListener('pageshow',t);addEventListener('beforeunload',t);})();
 </script>
+
+<style>
+/* ══ DESKTOP SIDE DECOR (fills the empty space left and right of the page) ══ */
+.sd{display:none}
+@media (min-width:1100px){
+  .sd{display:flex;position:fixed;top:0;bottom:0;width:calc((100vw - 760px)/2 - 12px);z-index:1;pointer-events:none;flex-direction:column;align-items:center;justify-content:space-evenly;padding:3rem 0;overflow:hidden}
+  .sd.l{left:0}.sd.r{right:0}
+  .sd-note{display:none;width:min(220px,80%);padding:1.1rem 1rem;text-align:center;font-family:'Fraunces',serif;font-style:italic;font-size:1.15rem;line-height:1.35;color:#4a2f1a;box-shadow:2px 8px 18px rgba(60,35,10,.3);position:relative;animation:sdSway 6s ease-in-out infinite alternate}
+  .sd-note::before{content:'';position:absolute;top:-11px;left:50%;width:70px;height:22px;margin-left:-35px;transform:rotate(-4deg);background:repeating-linear-gradient(45deg,rgba(125,146,112,.8) 0 7px,rgba(150,170,135,.8) 7px 14px)}
+  .sd-note.y{background:#fff0a3;--r:-5deg}.sd-note.p{background:#ffd3de;--r:4deg}.sd-note.g{background:#d4ecd0;--r:-3deg}
+  .sd-note small{display:block;font-family:'Space Mono',monospace;font-style:normal;font-size:.5rem;letter-spacing:.22em;text-transform:uppercase;color:#a84d32;margin-bottom:.35rem}
+  @keyframes sdSway{from{transform:rotate(var(--r,0deg)) translateY(0)}to{transform:rotate(calc(var(--r,0deg) + 3deg)) translateY(-8px)}}
+  .sd-atom{position:relative;width:120px;height:120px;animation:sdFloat 5s ease-in-out infinite}
+  .sd-atom i{position:absolute;inset:0;border:2px solid rgba(168,77,50,.55);border-radius:50%;transform:rotate(var(--a)) scaleY(.38)}
+  .sd-atom i::after{content:'';position:absolute;left:50%;top:-6px;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:#c9943a;box-shadow:0 0 10px #c9943a}
+  .sd-atom i{animation:sdOrb 3.4s linear infinite}
+  .sd-atom i:nth-child(1){--a:0deg}.sd-atom i:nth-child(2){--a:60deg;animation-duration:4.4s}.sd-atom i:nth-child(3){--a:120deg;animation-duration:5.4s}
+  @keyframes sdOrb{to{transform:rotate(calc(var(--a) + 360deg)) scaleY(.38)}}
+  .sd-atom b{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border-radius:50%;background:radial-gradient(circle,#fff6dc,#c9943a);box-shadow:0 0 22px #e6b963}
+  @keyframes sdFloat{50%{transform:translateY(-12px)}}
+  .sd-age{width:130px;height:130px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#e89b84,#b5654c 40%,#835344);color:#fff8e8;box-shadow:0 0 0 5px #c9943a,0 0 0 9px rgba(201,148,58,.3),0 12px 26px rgba(60,35,10,.4);animation:sdFloat 4.2s ease-in-out infinite}
+  .sd-age b{font-family:'Fraunces',serif;font-size:3.2rem;line-height:1}.sd-age small{font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.2em;text-transform:uppercase}
+  .sd-float{position:absolute;bottom:-60px;font-size:30px;animation:sdRise var(--d) linear var(--dl) infinite;opacity:.9}
+  @keyframes sdRise{0%{transform:translateY(0) translateX(0) rotate(-8deg)}50%{transform:translateY(-55vh) translateX(var(--sw)) rotate(8deg)}100%{transform:translateY(-115vh) translateX(0) rotate(-8deg);opacity:.2}}
+  .sd-star{position:absolute;color:#fff3c4;text-shadow:0 0 8px #c9943a;animation:awTw 2.6s ease-in-out infinite}
+}
+@media (min-width:1300px){.sd-note{display:block}}
+@media (prefers-reduced-motion:reduce){.sd *{animation:none!important}}
+</style>
+<div class="sd l" aria-hidden="true">
+  <div class="sd-note y" style="--r:-5deg"><small>✦ today ✦</small>Happy Birthday, Riona! 🎂</div>
+  <div class="sd-atom"><i></i><i></i><i></i><b></b></div>
+  <div class="sd-note g" style="--r:-3deg"><small>✦ fun fact ✦</small>Rarer than any particle in the universe ⚛️</div>
+</div>
+<div class="sd r" aria-hidden="true">
+  <div class="sd-age"><b data-age>23</b><small>years of Quark</small></div>
+  <div class="sd-note p" style="--r:4deg"><small>✦ reminder ✦</small>You are loved loudly. 💛</div>
+  <div class="sd-note y" style="--r:-4deg"><small>✦ wish ✦</small>May every day feel like today 🌸</div>
+</div>
+<script>
+(function(){
+  const sets={l:['🎈','⭐','🌸','🎈','✨'],r:['💛','🎈','✨','🌸','⭐']};
+  document.querySelectorAll('.sd').forEach(el=>{
+    const arr=el.classList.contains('l')?sets.l:sets.r;
+    arr.forEach((e,i)=>{const f=document.createElement('span');f.className='sd-float';f.textContent=e;f.style.cssText=`left:${8+i*19}%;--d:${12+Math.random()*8}s;--dl:-${(Math.random()*14).toFixed(1)}s;--sw:${(Math.random()*40-20).toFixed(0)}px;font-size:${22+Math.random()*14}px`;el.appendChild(f);});
+    for(let i=0;i<10;i++){const t=document.createElement('span');t.className='sd-star';t.textContent='✦';t.style.cssText=`left:${Math.random()*92}%;top:${Math.random()*95}%;font-size:${8+Math.random()*12}px;animation-delay:${(Math.random()*2.6).toFixed(2)}s`;el.appendChild(t);}
+  });
+})();
+</script>
 </body>
-</html>
+</html>s
