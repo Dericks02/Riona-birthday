@@ -3398,6 +3398,79 @@ body { background-color:#c9a97e; background-image: radial-gradient(rgba(90,60,30
 body { overflow-x:hidden; }
 .photobooth-section *, .wishwall-section *, .hero * { max-width:100%; }
 #musicToggle { top:auto !important; bottom:14px; right:14px; }
+.tk-machine.qg-machine{max-width:100%;padding:1rem 1rem 1.3rem}
+#qgCanvas{width:100%;height:auto;display:block;border-radius:12px;touch-action:none;cursor:pointer;border:3px solid #e6b963;box-shadow:inset 0 0 20px rgba(0,0,0,.5);user-select:none;-webkit-user-select:none}
+#qgMsg{min-height:2.6rem;line-height:1.5;font-size:.72rem;margin:.8rem 0}
+#qgBtn{display:block;margin:.2rem auto 0}
+.qg-result{display:none;max-width:400px;margin:1.3rem auto 0;padding:1rem 1.2rem;border-radius:14px;background:linear-gradient(135deg,#fbe9b7,#f3cd78 55%,#e8b455);color:#4a2f1a;box-shadow:0 10px 26px rgba(120,80,30,.3);transform:rotate(-1.2deg);animation:tkPrint 1s cubic-bezier(.2,.7,.2,1) both}
+.qg-result.show{display:block}
+.qg-r-tag{font-family:'Space Mono',monospace;font-size:.48rem;letter-spacing:.2em;text-transform:uppercase;color:#8a5f1f}
+.qg-r-title{font-family:'Fraunces',serif;font-weight:700;font-size:1.45rem;margin:.3rem 0}
+.qg-r-desc{font-family:'Fraunces',serif;font-style:italic;font-size:.95rem;line-height:1.5}
+.aw-stage{position:relative;max-width:560px;min-height:500px;margin:0 auto 1.2rem;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:1.2rem .8rem;background:radial-gradient(ellipse at 50% 0%,#4a2230 0%,#1d0e14 72%);border:3px solid #e6b963;box-shadow:0 14px 36px rgba(60,35,10,.35);perspective:1100px;cursor:default}
+.aw-stage:not(.open){cursor:pointer}
+.aw-spot{position:absolute;top:-30px;width:190px;height:560px;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(255,235,180,.6),rgba(255,235,180,0) 85%);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);transform-origin:50% 0;opacity:.22;transition:opacity 1s;animation:awSweep 5s ease-in-out infinite alternate}
+.aw-spot.l{left:6%;animation-delay:-2s}.aw-spot.r{right:6%;animation-direction:alternate-reverse}
+.aw-stage.live .aw-spot{opacity:.65}
+@keyframes awSweep{from{transform:rotate(-17deg)}to{transform:rotate(17deg)}}
+.aw-curtain{position:absolute;top:0;bottom:0;width:51%;z-index:6;background:repeating-linear-gradient(90deg,#7a1f2e 0 18px,#5c1522 18px 36px);box-shadow:inset 0 0 40px rgba(0,0,0,.65);transition:transform 1.5s cubic-bezier(.7,0,.2,1)}
+.aw-curtain.l{left:0;border-right:2px solid #e6b963}.aw-curtain.r{right:0;border-left:2px solid #e6b963}
+.aw-stage.open .aw-curtain.l{transform:translateX(-103%)}.aw-stage.open .aw-curtain.r{transform:translateX(103%)}
+.aw-suspense{position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;text-align:center;padding:1rem;pointer-events:none;font-family:'Fraunces',serif;font-style:italic;font-size:clamp(1.2rem,4.4vw,1.8rem);color:#fbe9b7;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.aw-suspense.pulse{animation:awPulse .6s ease-in-out infinite alternate}
+.aw-suspense.big{font-size:clamp(3rem,16vw,6rem);font-style:normal;font-weight:700;animation:awCount .6s ease-out}
+@keyframes awPulse{from{opacity:.55;transform:scale(.98)}to{opacity:1;transform:scale(1.03)}}
+@keyframes awCount{from{transform:scale(2.2);opacity:0}to{transform:scale(1);opacity:1}}
+.aw-stage.shake{animation:awShake .45s}
+@keyframes awShake{0%,100%{transform:translate(0)}20%{transform:translate(-5px,3px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-3px,-2px)}80%{transform:translate(3px,2px)}}
+.aw-spark{position:absolute;z-index:3;color:#ffe08a;pointer-events:none;opacity:0;animation:awTw 2.6s ease-in-out infinite}
+.aw-stage.live .aw-spark{opacity:1}
+@keyframes awTw{0%,100%{transform:scale(.3) rotate(0);opacity:.1}50%{transform:scale(1.1) rotate(45deg);opacity:1}}
+.aw-tilt{position:relative;z-index:4;width:100%;max-width:500px;transition:transform .15s ease-out;transform-style:preserve-3d}
+.aw-cert{position:relative;overflow:hidden;padding:2rem 1.5rem 1.4rem;text-align:center;color:#3f2f22;border-radius:6px;background:linear-gradient(155deg,#fffdf6,#f7ecd2);box-shadow:0 26px 60px rgba(0,0,0,.55);opacity:0;--mx:50%;--my:50%}
+.aw-cert::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.6),transparent 42%),linear-gradient(115deg,transparent 28%,rgba(255,120,200,.13) 40%,rgba(120,220,255,.15) 50%,rgba(255,230,120,.15) 60%,transparent 72%)}
+.aw-cert.show{animation:awIn 1.1s cubic-bezier(.2,1.25,.4,1) forwards}
+@keyframes awIn{from{opacity:0;transform:scale(.45) translateY(90px) rotateX(45deg)}to{opacity:1;transform:none}}
+.aw-frame{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);pointer-events:none}
+.aw-frame rect{fill:none;stroke:#c9943a;stroke-width:3;vector-effect:non-scaling-stroke;stroke-dasharray:100;stroke-dashoffset:100}
+.aw-frame rect.in{stroke-width:1;stroke:#e6b963}
+.aw-cert.show .aw-frame rect{animation:awDraw 1.8s .3s ease-out forwards}
+@keyframes awDraw{to{stroke-dashoffset:0}}
+.aw-cert>*:not(.aw-frame){position:relative;z-index:1}
+.aw-trophy{font-size:3.2rem;line-height:1;opacity:0}
+.aw-cert.show .aw-trophy{animation:awDrop .9s .5s cubic-bezier(.3,1.5,.5,1) forwards,awFloat 3s 1.5s ease-in-out infinite}
+@keyframes awDrop{from{opacity:0;transform:translateY(-140px) scale(1.8)}to{opacity:1;transform:none}}
+@keyframes awFloat{50%{transform:translateY(-6px) rotate(-4deg)}}
+.aw-kick,.aw-to,.aw-name,.aw-cite,.aw-sign{opacity:0}
+.aw-kick{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:#88736c;margin-top:.5rem}
+.aw-to{font-family:'Fraunces',serif;font-style:italic;font-size:1rem;color:#88736c;margin-top:.6rem}
+.aw-name{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.6rem,6vw,2.2rem);margin:.1rem 0 .5rem;background:linear-gradient(100deg,#8a5f1f,#e6b963,#8a5f1f,#e6b963);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.aw-cert.show .aw-kick{animation:awFade .7s .9s forwards}
+.aw-cert.show .aw-to{animation:awFade .7s 1.1s forwards}
+.aw-cert.show .aw-name{animation:awFade .8s 1.3s forwards,awFoil 3s 2s linear infinite}
+.aw-cert.show .aw-cite{animation:awFade .8s 2.5s forwards}
+.aw-cert.show .aw-sign{animation:awFade .5s 2.8s forwards}
+@keyframes awFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes awFoil{to{background-position:250% 0}}
+.aw-title{font-family:'Fraunces',serif;font-style:italic;font-weight:700;font-size:clamp(1.7rem,7.2vw,2.5rem);line-height:1.1;color:#b5654c;margin:.2rem 0 .7rem;min-height:2.2em;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;column-gap:.28em}
+.aw-title .w{display:inline-block;white-space:nowrap}
+.aw-title .ch{display:inline-block;opacity:0}
+.aw-cert.show .aw-title .ch{animation:awPop .55s cubic-bezier(.3,1.7,.5,1) forwards}
+@keyframes awPop{from{opacity:0;transform:translateY(24px) scale(.3) rotate(-14deg)}to{opacity:1;transform:none}}
+.aw-cite{font-family:'Fraunces',serif;font-size:.98rem;line-height:1.55;max-width:380px;margin:0 auto}
+.aw-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-top:1rem;padding:0 .4rem}
+.aw-sign{text-align:left}
+.aw-sign svg{width:140px;height:36px;display:block}
+.aw-sign path{fill:none;stroke:#3f2f22;stroke-width:2;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100}
+.aw-cert.show .aw-sign path{animation:awDraw 1.6s 2.9s ease-in-out forwards}
+.aw-sign span{font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;color:#88736c}
+.aw-seal{width:76px;height:76px;border-radius:50%;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;opacity:0;background:radial-gradient(circle at 35% 30%,#e89b84,#b5654c 35%,#835344 70%,#623528);box-shadow:0 0 0 3px rgba(201,148,58,.6),0 8px 18px rgba(98,53,40,.5),inset 0 3px 6px rgba(255,255,255,.2)}
+.aw-seal b{font-size:1.5rem;line-height:1}.aw-seal small{font-family:'Space Mono',monospace;font-size:.4rem;letter-spacing:.18em}
+.aw-cert.show .aw-seal{animation:awSlam .5s 3.9s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes awSlam{from{opacity:0;transform:scale(3.2) rotate(-40deg)}to{opacity:1;transform:scale(1) rotate(-12deg)}}
+.aw-btns{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center}
+.aw-btns .fun-btn:disabled{opacity:.5;cursor:default}
+@media (prefers-reduced-motion:reduce){.aw-spot,.aw-spark,.aw-cert.show .aw-trophy{animation:none}}
 </style>
 </head>
 <body>
@@ -3436,38 +3509,35 @@ body { overflow-x:hidden; }
 </style>
 <div id="envelope-intro">
   <canvas id="atomCanvas"></canvas>
+
+
   <div class="atom-top">⚛ Particle detected · <strong>Riona Quark</strong></div>
   <div class="atom-hint" id="atomHint">press &amp; hold the atom to charge it</div>
   <div class="atom-meter"><i id="atomMeter"></i></div>
 </div>
 
-<!-- Full-screen letter card -->
-<div id="envLetterFull" onclick="proceedFromLetter()">
-  <div class="env-full-card">
-    <span class="env-full-corner">🌸</span>
-    <span class="env-full-corner">⚛️</span>
-    <span class="env-full-corner">✨</span>
-    <span class="env-full-corner">🌸</span>
-    <div class="env-full-tag">✦ A letter for you ✦</div>
-    <div class="env-full-divider"><span>💌</span></div>
-    <div class="env-full-title">Happy Birthday,<br><strong>Riona Quark!</strong></div>
-    <div class="env-full-divider"><span>⚛️</span></div>
-    <div class="env-full-body">
-      Something very special has been prepared<br>
-      just for you — a little world made<br>
-      entirely with love. 🌸
-    </div>
-    <div class="env-full-hint">✦ tap anywhere to step inside ✦</div>
-  </div>
-</div>
 
+<style>
+
+#envLetterFull{perspective:1000px;background:radial-gradient(ellipse at 50% 50%,rgba(70,30,40,.55),rgba(10,6,8,.85))!important;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+#envLetterFull .env-full-card{background:linear-gradient(165deg,#fffdf6,#f6e8c8)!important;border-radius:10px!important;border:2px solid #c9943a;transform:rotateX(-80deg) translateY(60px) scale(.6);transform-origin:50% 100%;transition:transform 1.1s cubic-bezier(.2,1.3,.4,1),opacity .5s}
+#envLetterFull.show .env-full-card{transform:none;animation:lcGlow 3s 1.2s ease-in-out infinite}
+@keyframes lcGlow{50%{box-shadow:0 30px 100px rgba(230,185,99,.55),0 0 0 2px rgba(230,185,99,.9)}}
+#envLetterFull .env-full-card::after{content:'💌';position:absolute;top:-4px;left:50%;margin-left:-14px;font-size:1.8rem;display:none}
+#envLetterFull.show .env-full-card::before{content:'';position:absolute;top:0;bottom:0;width:80px;left:-120px;background:linear-gradient(100deg,transparent,rgba(255,224,138,.5),transparent);transform:skewX(-20deg);animation:awGloss 3.2s 1s ease-in-out infinite;pointer-events:none}
+#envLetterFull .env-full-card>*:not(.env-full-corner){opacity:0;transform:translateY(14px)}
+#envLetterFull.show .env-full-card>*:not(.env-full-corner){animation:tkNoteIn .7s ease forwards}
+#envLetterFull.show .env-full-card>*:nth-child(5){animation-delay:.2s}#envLetterFull.show .env-full-card>*:nth-child(6){animation-delay:.4s}
+#envLetterFull.show .env-full-card>*:nth-child(7){animation-delay:.6s}#envLetterFull.show .env-full-card>*:nth-child(8){animation-delay:.8s}
+#envLetterFull.show .env-full-card>*:nth-child(9){animation-delay:1.1s}
+</style>
 <!-- Sparkles container -->
 <div id="envSparkles"></div>
 
 <div class="stars-canvas" id="stars"></div>
 <div class="petals-canvas" id="petals"></div>
 
-<nav id="scrapTabs" aria-label="Jump to a page"><button type="button" onclick="document.querySelector('.msg-section').scrollIntoView({behavior:'smooth'})">Letter</button><button type="button" onclick="document.querySelector('.quiz-section').scrollIntoView({behavior:'smooth'})">Games</button><button type="button" onclick="document.querySelector('.gift-section').scrollIntoView({behavior:'smooth'})">Gift</button><button type="button" onclick="document.querySelector('.wishwall-section').scrollIntoView({behavior:'smooth'})">Wishes</button></nav>
+<nav id="scrapTabs" aria-label="Jump to a page"><button type="button" onclick="document.querySelector('.msg-section').scrollIntoView({behavior:'smooth'})">Letter</button><button type="button" onclick="document.querySelector('#gameSection').scrollIntoView({behavior:'smooth'})">Games</button><button type="button" onclick="document.querySelector('.gift-section').scrollIntoView({behavior:'smooth'})">Gift</button><button type="button" onclick="document.querySelector('.wishwall-section').scrollIntoView({behavior:'smooth'})">Wishes</button></nav>
 <!-- HERO -->
 <div class="hero">
   <div class="hero-overlay-bottom"></div>
@@ -3990,24 +4060,6 @@ body { overflow-x:hidden; }
   <div class="ow-grid" id="owGrid"></div>
 </section>
 
-<!-- ══ MINI QUIZ ══ -->
-<div class="quiz-section">
-  <div class="section-label">How Well Do I Know Quark? 🧠</div>
-  <p class="quiz-intro">Answer honestly, Quark — let's see how well you know yourself too! 🌸</p>
-  <div class="quiz-box" id="quizBox">
-    <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizFill"></div></div>
-    <div class="quiz-q-num" id="quizNum">Question 1 of 5</div>
-    <div class="quiz-question" id="quizQuestion"></div>
-    <div class="quiz-options" id="quizOptions"></div>
-  </div>
-  <div class="quiz-result" id="quizResult" style="display:none">
-    <div class="quiz-result-emoji" id="quizResultEmoji"></div>
-    <div class="quiz-result-title" id="quizResultTitle"></div>
-    <div class="quiz-result-desc" id="quizResultDesc"></div>
-    <button class="quiz-retry" onclick="startQuiz()">Play Again ↺</button>
-  </div>
-</div>
-
 <!-- ══ BALLOON POP ══ -->
 <section class="fun-section">
   <div class="section-label">Pop A Balloon 🎈</div>
@@ -4173,22 +4225,231 @@ body.night-mode .bt-paper{background:linear-gradient(160deg,#2b1d17,#20150f);bor
   <div class="section-label">23 Stars For Quark ✨</div>
   <div class="constellation-shell">
     <div class="constellation-header">
-      <div class="constellation-count" id="constellationCount">✦ Stars Discovered: 0 / 23</div>
+      <div class="constellation-count" id="constellationCount">🌐 Stars Lit: 0 / 23</div>
       <div class="constellation-actions">
         <button type="button" class="constellation-btn" onclick="selectNextStar()">Next Star →</button>
-        <button type="button" class="constellation-btn" onclick="revealAllStars()">Illuminate All ✦</button>
+        <button type="button" class="constellation-btn" onclick="revealAllStars()">Light All ✦</button>
       </div>
     </div>
     <div class="constellation-canvas-wrap">
-      <canvas id="constellationCanvas"></canvas>
+      <canvas id="constellationCanvas" aria-label="Draggable globe with 23 stars"></canvas>
     </div>
     <div class="constellation-note-panel">
-      <div class="cn-star-name" id="cnStarName">✦ Tap any glowing star in the night sky ✦</div>
-      <div class="cn-star-msg" id="cnStarMsg">"Each of the 23 stars holds a reason you are unforgettable, Riona. Tap one to trace your constellation."</div>
+      <div class="cn-star-name" id="cnStarName">🌐 Drag the globe · tap any star 🌐</div>
+      <div class="cn-star-msg" id="cnStarMsg">"Each of the 23 stars holds a reason you are unforgettable, Riona. Light them all and a golden spiral wraps your world."</div>
     </div>
   </div>
 </section>
 
+<!-- ══ CATCH THE CRAVINGS GAME ══ -->
+<section class="fun-section" id="gameSection" style="order:-10" aria-label="Snack Attack game">
+  <div class="section-label">Quark's Snack Attack 🍮</div>
+  <div class="tk-shell qg-shell">
+    <p class="gift-subtitle">30 seconds. Tap the good stuff, dodge the nonsense, and the machine tells you who you are. 🎟️</p>
+    <div class="tk-machine qg-machine">
+      <div class="tk-top"><span class="tk-led"></span><span>⚛ Quark Snack Machine · No. <span data-age>23</span></span></div>
+      <canvas id="qgCanvas" width="520" height="420" role="img" aria-label="Falling snacks and bad vibes. Tap the good ones."></canvas>
+      <div class="tk-screen" id="qgMsg" aria-live="polite">insert courage · press start</div>
+      <button type="button" class="tk-btn" id="qgBtn">▶ START</button>
+    </div>
+    <div class="qg-result" id="qgResult">
+      <div class="qg-r-tag">✦ your result ticket ✦</div>
+      <div class="qg-r-title" id="qgRTitle"></div>
+      <div class="qg-r-desc" id="qgRDesc"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ UNWRAP THE SURPRISE GAME ══ -->
+<style>
+.ug-stage{position:relative;height:330px;max-width:440px;margin:1rem auto 0;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 85%,#5a2a36,#1d0e14 75%);border:3px solid #e6b963;box-shadow:0 14px 34px rgba(60,35,10,.35);user-select:none;-webkit-tap-highlight-color:transparent}
+.ug-stage::before{content:'';position:absolute;width:420px;height:420px;left:50%;top:50%;margin:-210px 0 0 -210px;background:repeating-conic-gradient(rgba(255,224,138,.16) 0 8deg,transparent 8deg 20deg);animation:ugSpin 24s linear infinite;opacity:.5;transition:opacity .6s}
+.ug-stage.done::before{opacity:1;animation-duration:8s}
+@keyframes ugSpin{to{transform:rotate(360deg)}}
+.ug-star{position:absolute;color:#ffe08a;font-size:12px;animation:awTw 2.4s ease-in-out infinite;pointer-events:none}
+.ug-box{position:relative;width:150px;height:150px;cursor:pointer;z-index:3;animation:ugFloat 3s ease-in-out infinite;transition:opacity .4s}
+.ug-box.hit{animation:ugHit .35s ease}
+.ug-box.drop{animation:ugDrop .9s cubic-bezier(.3,1.5,.5,1)}
+@keyframes ugDrop{0%{transform:translateY(-260px) rotate(-20deg);opacity:0}100%{transform:none;opacity:1}}
+.ug-box.gone{animation:none;pointer-events:none}
+@keyframes ugFloat{50%{transform:translateY(-8px) rotate(1.5deg)}}
+@keyframes ugHit{0%{transform:scale(1)}30%{transform:scale(.88) rotate(-5deg)}60%{transform:scale(1.08) rotate(4deg)}100%{transform:scale(1)}}
+.ug-body{position:absolute;left:8px;right:8px;bottom:0;height:100px;border-radius:6px;background:linear-gradient(160deg,#e8b455,#b5654c);box-shadow:inset 0 -10px 18px rgba(0,0,0,.25)}
+.ug-lid{position:absolute;left:0;right:0;top:20px;height:36px;border-radius:6px;background:linear-gradient(160deg,#f3cd78,#c9943a);box-shadow:0 4px 8px rgba(0,0,0,.3);z-index:2;transition:transform .9s cubic-bezier(.3,1.4,.5,1),opacity .9s}
+.ug-box.open .ug-lid{transform:translate(70px,-130px) rotate(40deg);opacity:0}
+.ug-rib{position:absolute;background:#c1272d;z-index:3;transition:transform .5s,opacity .5s;box-shadow:0 0 6px rgba(0,0,0,.3)}
+.ug-rib.v{left:67px;width:16px;top:20px;bottom:0}.ug-rib.h{left:8px;right:8px;top:88px;height:14px}
+.ug-bow{position:absolute;left:50%;top:-2px;margin-left:-22px;font-size:44px;z-index:4;line-height:1;transition:transform .6s,opacity .6s}
+.ug-box.s2 .ug-rib.v,.ug-box.s2 .ug-rib.h{transform:scale(0);opacity:0}
+.ug-box.s2 .ug-bow{transform:translateY(-90px) rotate(200deg);opacity:0}
+.ug-paper{position:absolute;inset:6px 0 0;z-index:5;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;pointer-events:none}
+.ug-paper i{background:repeating-linear-gradient(45deg,#fbe9b7 0 9px,#f4b8a6 9px 18px);border:1px solid rgba(181,101,76,.5);transition:transform .9s cubic-bezier(.5,0,.8,.4),opacity .9s}
+.ug-paper i:nth-child(1){border-radius:10px 0 0 0}.ug-paper i:nth-child(2){border-radius:0 10px 0 0}
+.ug-box.s1 .ug-paper i:nth-child(1){transform:translate(-160px,-120px) rotate(-120deg);opacity:0}
+.ug-box.s1 .ug-paper i:nth-child(2){transform:translate(160px,-120px) rotate(120deg);opacity:0}
+.ug-box.s1 .ug-paper i:nth-child(3){transform:translate(-160px,120px) rotate(90deg);opacity:0}
+.ug-box.s1 .ug-paper i:nth-child(4){transform:translate(160px,120px) rotate(-90deg);opacity:0}
+.ug-bit{position:absolute;z-index:6;pointer-events:none;font-size:16px;animation:ugBit .9s ease-out forwards}
+@keyframes ugBit{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.ug-card{position:absolute;z-index:4;width:78%;padding:1.1rem 1rem;border-radius:12px;text-align:center;color:#3f2f22;background:linear-gradient(155deg,#fffdf6,#f7ecd2);border:2px solid #c9943a;box-shadow:0 20px 40px rgba(0,0,0,.5);transform:translateY(140px) scale(.3) rotate(-8deg);opacity:0;transition:transform 1s cubic-bezier(.2,1.5,.4,1),opacity .4s;pointer-events:none}
+.ug-stage.done .ug-card{transform:none;opacity:1}
+.ug-card b{display:block;font-size:2.4rem;line-height:1.1;animation:awFloat 3s ease-in-out infinite}
+.ug-card h4{font-family:'Fraunces',serif;font-style:italic;color:#b5654c;font-size:1.25rem;margin:.3rem 0}
+.ug-card p{font-family:'Fraunces',serif;font-size:.9rem;line-height:1.5;margin:0}
+.ug-meter{max-width:300px;height:10px;margin:1rem auto .2rem;border-radius:20px;background:rgba(74,47,26,.25);overflow:hidden;border:1px solid #c9943a}
+.ug-meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#e6b963,#ff7a59);transition:width .3s}
+@media (prefers-reduced-motion:reduce){.ug-stage::before,.ug-box,.ug-star,.ug-card b{animation:none}}
+</style>
+<section class="fun-section ug-section" id="unwrapSection" style="order:-10" aria-label="Unwrap the surprise game">
+  <div class="section-label">A Wrapped Surprise For You 🎁</div>
+  <p class="gift-subtitle">Turn the golden crank three times, catch the capsule that drops out, then tap it to twist it open. Your surprise is inside. ✨</p>
+  <div class="ug-stage" id="ugStage">
+    <div class="gc-machine" id="gcMachine">
+      <div class="gc-dome" id="gcDome"><div class="gc-shine"></div></div>
+      <div class="gc-body">
+        <div class="gc-plate">⚛ Quark Capsules</div>
+        <button type="button" class="gc-crank" id="gcCrank" aria-label="Turn the crank"><span>⟳</span></button>
+        <div class="gc-chute"></div>
+      </div>
+      <div class="gc-feet"></div>
+      <div class="gc-cap" id="gcCap" role="button" tabindex="0" aria-label="Tap to twist the capsule open"><i class="t"></i><i class="b"></i><span class="gc-in" id="gcIn">🎁</span></div>
+    </div>
+    <div class="ug-card" id="ugCard"><b id="ugEmoji">🎁</b><h4 id="ugTitle"></h4><p id="ugText"></p></div>
+  </div>
+  <div class="ug-meter"><span id="ugFill"></span></div>
+  <div class="tk-screen" id="ugMsg" aria-live="polite" style="max-width:300px;margin:.6rem auto">tap the gift ✦</div>
+  <button type="button" class="tk-btn" id="ugBtn" style="display:none">🔄 TURN AGAIN</button>
+</section>
+
+
+<style>
+/* ══ NEW SURPRISE POP-UP: SPECIAL DELIVERY PARCEL SLIP ══ */
+.ug-card{z-index:9!important;pointer-events:none}
+.ug-stage.done .ug-card{pointer-events:auto;cursor:pointer}
+.ug-card::after{content:'tap to open your delivery slip again ✦';display:block;margin-top:.5rem;font-family:'Space Mono',monospace;font-size:.45rem;letter-spacing:.12em;text-transform:uppercase;color:#a84d32}
+#ugPop{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;padding:1.2rem;background:rgba(14,6,10,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .4s}
+#ugPop.show{opacity:1;pointer-events:all}
+.up-slip{position:relative;width:100%;max-width:340px;padding:1.3rem 1.2rem 1.1rem;border-radius:8px;color:#4a2f1a;text-align:left;background:repeating-linear-gradient(0deg,rgba(138,95,31,.05) 0 2px,transparent 2px 5px),linear-gradient(160deg,#f7e8c6,#e9cf9b);box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 2px #c9943a;transform:translateY(120px) rotate(-6deg) scale(.7);transition:transform .9s cubic-bezier(.2,1.5,.4,1)}
+#ugPop.show .up-slip{transform:none}
+.up-slip::before,.up-slip::after{content:'';position:absolute;left:0;right:0;height:10px;background:radial-gradient(circle at 8px 0,transparent 5px,#1d0e14 5.5px) 0 0/16px 10px repeat-x;opacity:.0}
+.up-head{display:flex;justify-content:space-between;align-items:center;font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.22em;text-transform:uppercase;color:#8a5f1f;border-bottom:2px dashed rgba(138,95,31,.5);padding-bottom:.6rem}
+.up-head b{background:#b5222c;color:#fff;padding:.15rem .5rem;border-radius:3px;font-weight:400;animation:upBlink 1s steps(2) infinite}
+@keyframes upBlink{50%{opacity:.55}}
+.up-emoji{font-size:3.2rem;text-align:center;margin:.7rem 0 .2rem;animation:awFloat 2.6s ease-in-out infinite}
+.up-row{font-family:'Space Mono',monospace;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:#8a5f1f;margin-top:.5rem}
+.up-row span{display:block;font-family:'Fraunces',serif;font-size:1rem;letter-spacing:0;text-transform:none;color:#3f2f22;font-weight:600;min-height:1.3em}
+.up-row .up-big{font-size:1.35rem;font-style:italic;color:#b5654c}
+.up-row .up-small{font-weight:400;font-style:italic;font-size:.9rem;line-height:1.45}
+.up-bar{position:relative;height:34px;margin:.9rem 0 .2rem;overflow:hidden;background:repeating-linear-gradient(90deg,#3f2f22 0 2px,transparent 2px 4px,#3f2f22 4px 5px,transparent 5px 9px,#3f2f22 9px 12px,transparent 12px 14px)}
+.up-bar::after{content:'';position:absolute;top:0;bottom:0;width:3px;left:0;background:#ff4a3a;box-shadow:0 0 10px #ff4a3a;animation:upScan 1.4s ease-in-out infinite alternate}
+@keyframes upScan{to{left:calc(100% - 3px)}}
+.up-stamp{position:absolute;right:14px;top:170px;padding:.25rem .7rem;border:3px double #1f7a4d;border-radius:8px;color:#1f7a4d;font-family:'Space Mono',monospace;font-weight:700;font-size:.9rem;letter-spacing:.15em;transform:rotate(-16deg) scale(3);opacity:0;mix-blend-mode:multiply;pointer-events:none}
+#ugPop.show .up-stamp{animation:upStamp .5s 1.6s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes upStamp{to{transform:rotate(-16deg) scale(1);opacity:.9}}
+.up-btns{display:flex;gap:.5rem;margin-top:.8rem}
+.up-btns button{flex:1;cursor:pointer;border:0;border-radius:50px;padding:.6rem .4rem;font-family:'Space Mono',monospace;font-size:.55rem;letter-spacing:.12em;text-transform:uppercase}
+.up-keep{background:#4a2f1a;color:#fbe9b7}.up-again{background:transparent;border:2px dashed #8a5f1f!important;color:#8a5f1f}
+@media (prefers-reduced-motion:reduce){.up-emoji,.up-bar::after,.up-head b{animation:none}}
+</style>
+<div id="ugPop" role="dialog" aria-modal="true" aria-label="Your surprise has been delivered">
+  <div class="up-slip">
+    <div class="up-head"><span>✦ Special Delivery ✦</span><b>No. 23</b></div>
+    <div class="up-emoji" id="upEmoji">🎁</div>
+    <div class="up-row">To<span>Riona Quark ⚛️</span></div>
+    <div class="up-row">From<span>Your People, with love</span></div>
+    <div class="up-row">Contents<span class="up-big" id="upTitle"></span></div>
+    <div class="up-row"><span class="up-small" id="upText"></span></div>
+    <div class="up-bar"></div>
+    <div class="up-stamp">DELIVERED ✓</div>
+    <div class="up-btns"><button type="button" class="up-keep" id="upKeep">Keep it 💛</button><button type="button" class="up-again" id="upAgain">🔄 Another</button></div>
+  </div>
+</div>
+<script>
+(function(){
+  const pop=document.getElementById('ugPop'); if(!pop) return;
+  const $=id=>document.getElementById(id);
+  function type(el,txt,speed){el.textContent='';let i=0;const t=setInterval(()=>{el.textContent=txt.slice(0,++i);if(i>=txt.length)clearInterval(t);},speed);}
+  function close(){pop.classList.remove('show');}
+  new MutationObserver(()=>{
+    if(document.getElementById('ugStage').classList.contains('done') && !pop.classList.contains('show')){
+      $('upEmoji').textContent=$('ugEmoji').textContent;
+      pop.classList.add('show');
+      setTimeout(()=>type($('upTitle'),$('ugTitle').textContent,45),700);
+      setTimeout(()=>type($('upText'),$('ugText').textContent,18),1100);
+    }
+  }).observe(document.getElementById('ugStage'),{attributes:true,attributeFilter:['class']});
+  document.getElementById('ugCard').addEventListener('click',()=>{
+    if(!document.getElementById('ugStage').classList.contains('done')||pop.classList.contains('show')) return;
+    $('upEmoji').textContent=$('ugEmoji').textContent; $('upTitle').textContent=$('ugTitle').textContent; $('upText').textContent=$('ugText').textContent;
+    pop.classList.remove('show'); void pop.offsetWidth; pop.classList.add('show');
+  });
+  $('upKeep').addEventListener('click',close);
+  $('upAgain').addEventListener('click',()=>{close();document.getElementById('ugBtn').click();});
+  pop.addEventListener('click',e=>{if(e.target===pop)close();});
+  addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+})();
+</script>
+<style>
+/* ══ PASS-THE-PARCEL REDESIGN ══ */
+#ugStage{background:radial-gradient(ellipse at 50% 100%,#3a1f6b 0%,#1b1146 55%,#0a0824 100%)!important;border-color:#b9a6ff!important}
+#ugStage::before{background:repeating-conic-gradient(rgba(190,170,255,.14) 0 6deg,transparent 6deg 18deg)!important}
+.pp-orbit{position:absolute;left:50%;top:50%;width:290px;height:290px;margin:-145px 0 0 -145px;border-radius:50%;border:1.5px dashed rgba(190,170,255,.4);animation:ugSpin 18s linear infinite;pointer-events:none;z-index:2}
+.pp-orbit span{position:absolute;left:50%;top:50%;font-size:20px;margin:-10px;transform:rotate(var(--a)) translateY(-145px)}
+.pp-orbit span:nth-child(1){--a:0deg}.pp-orbit span:nth-child(2){--a:60deg}.pp-orbit span:nth-child(3){--a:120deg}.pp-orbit span:nth-child(4){--a:180deg}.pp-orbit span:nth-child(5){--a:240deg}.pp-orbit span:nth-child(6){--a:300deg}
+#ugStage.done .pp-orbit{animation-duration:3s}
+.pp-parcel{width:170px;height:170px;margin:0}
+.pp-parcel.hit{animation:ugHit .35s ease}
+.pp-core{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:5rem;filter:drop-shadow(0 0 22px rgba(255,224,138,.9));animation:awFloat 2s ease-in-out infinite}
+.pp-layer{position:absolute;border-radius:14px;box-shadow:0 8px 18px rgba(0,0,0,.4),inset 0 0 0 3px rgba(255,255,255,.35);transform-origin:0 0;transition:transform .9s cubic-bezier(.5,0,.8,.5),opacity .9s}
+.pp-layer.l1{inset:0;background:radial-gradient(circle,#fff 3px,transparent 4px) 0 0/22px 22px,#ff8fb1;z-index:5}
+.pp-layer.l2{inset:12px;background:repeating-linear-gradient(90deg,#5ab0ff 0 14px,#d9efff 14px 28px);z-index:4}
+.pp-layer.l3{inset:24px;background:radial-gradient(circle,#c9760a 2px,transparent 3px) 0 0/16px 16px,#ffd35a;z-index:3}
+.pp-layer.l4{inset:36px;background:linear-gradient(135deg,#d2a86e,#a8793f);z-index:2}
+.pp-layer .rb{position:absolute;background:#c1272d;box-shadow:0 0 5px rgba(0,0,0,.3)}.pp-layer .rb.v{left:50%;width:18px;margin-left:-9px;top:0;bottom:0}.pp-layer .rb.h{top:50%;height:18px;margin-top:-9px;left:0;right:0}
+.pp-layer b{position:absolute;left:50%;top:50%;font-size:42px;margin:-24px 0 0 -22px;line-height:1}
+.pp-layer .twine{position:absolute;left:0;right:0;top:50%;height:4px;background:#5c3b1c;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+.pp-layer.off{transform:translate(-90px,-170px) rotate(-70deg) scale(1.15);opacity:0}
+.pp-layer.l2.off,.pp-layer.l4.off{transform:translate(110px,-150px) rotate(65deg) scale(1.15)}
+.pp-note{position:absolute;top:12px;left:50%;z-index:8;max-width:84%;transform:translateX(-50%) translateY(-30px) rotate(-3deg);opacity:0;padding:.45rem .8rem;border-radius:4px;background:#fff3a8;color:#4a2f1a;font-family:'Fraunces',serif;font-style:italic;font-size:.88rem;text-align:center;box-shadow:0 6px 14px rgba(0,0,0,.4);pointer-events:none}
+.pp-note.show{animation:ppNote 2.2s ease forwards}
+@keyframes ppNote{0%{opacity:0;transform:translateX(-50%) translateY(-30px) rotate(-3deg)}15%,80%{opacity:1;transform:translateX(-50%) translateY(0) rotate(-3deg)}100%{opacity:0;transform:translateX(-50%) translateY(0) rotate(-3deg)}}
+@media (prefers-reduced-motion:reduce){.pp-orbit,.pp-core{animation:none}}
+</style>
+<style>
+/* ══ CAPSULE MACHINE REDESIGN ══ */
+#ugStage{height:440px!important;background:radial-gradient(circle,rgba(255,255,255,.55) 2px,transparent 3px) 0 0/24px 24px,linear-gradient(180deg,#ffd9c7,#ffb3c6)!important;border:3px solid #ff5d73!important;align-items:flex-end!important}
+#ugStage::before{display:none!important}
+.gc-machine{position:relative;width:230px;height:392px;transition:opacity .5s,transform .6s}
+#ugStage.done .gc-machine{opacity:0;transform:scale(.7);pointer-events:none}
+.gc-dome{position:absolute;left:15px;top:0;width:200px;height:200px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),rgba(190,225,255,.35) 55%,rgba(120,170,230,.5));border:5px solid rgba(255,255,255,.9);box-shadow:inset 0 -12px 24px rgba(80,120,200,.35),0 8px 18px rgba(120,40,60,.25)}
+.gc-shine{position:absolute;left:22px;top:16px;width:44px;height:70px;border-radius:50%;background:linear-gradient(160deg,rgba(255,255,255,.9),transparent);transform:rotate(25deg);z-index:5;pointer-events:none}
+.gc-ball{position:absolute;width:42px;height:42px;border-radius:50%;background:linear-gradient(180deg,var(--c) 0 50%,#fff 50% 100%);box-shadow:inset -4px -5px 8px rgba(0,0,0,.2),0 2px 4px rgba(0,0,0,.2);animation:gcBob var(--d) ease-in-out var(--dl) infinite alternate}
+@keyframes gcBob{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--mx),var(--my)) rotate(var(--rt))}}
+.gc-dome.mix .gc-ball{animation-duration:.25s}
+.gc-body{position:absolute;left:0;right:0;top:182px;height:190px;border-radius:20px 20px 12px 12px;background:linear-gradient(180deg,#ff5d73,#d4254a);box-shadow:inset 0 6px 0 rgba(255,255,255,.3),0 14px 24px rgba(120,20,50,.4)}
+.gc-plate{position:absolute;left:50%;top:14px;transform:translateX(-50%);padding:.25rem .8rem;border-radius:6px;background:#fff3c4;color:#a82b45;font-family:'Space Mono',monospace;font-size:.55rem;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.gc-crank{position:absolute;left:50%;top:50px;width:72px;height:72px;margin-left:-36px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#fff1b8,#f2b632 55%,#b9801a);box-shadow:0 6px 0 #8a5f1f,0 10px 16px rgba(0,0,0,.35);transition:transform .5s cubic-bezier(.3,1.4,.5,1),box-shadow .1s;transform:rotate(var(--rot,0deg));animation:gcPulse 1.6s ease-in-out infinite;font-size:2.2rem;color:#8a5f1f;line-height:1}
+@keyframes gcPulse{50%{box-shadow:0 6px 0 #8a5f1f,0 0 0 8px rgba(255,241,184,.5),0 10px 16px rgba(0,0,0,.35)}}
+.gc-crank:disabled{animation:none;cursor:default;opacity:.6}
+.gc-chute{position:absolute;left:50%;bottom:12px;width:84px;height:54px;margin-left:-42px;border-radius:12px 12px 8px 8px;background:linear-gradient(#3a0d1a,#1b0510);box-shadow:inset 0 6px 10px #000,0 0 0 4px #ffb3c1}
+.gc-feet{position:absolute;left:10px;right:10px;bottom:0;height:20px;border-radius:0 0 14px 14px;background:#8f1634}
+.gc-cap{position:absolute;left:50%;top:318px;width:62px;height:62px;margin-left:-31px;z-index:6;cursor:pointer;opacity:0;pointer-events:none;--c:#6ec6ff}
+.gc-cap.drop{opacity:1;pointer-events:auto;animation:gcDrop .9s cubic-bezier(.3,1.4,.5,1)}
+@keyframes gcDrop{0%{transform:translateY(-170px) scale(.6);opacity:0}30%{opacity:1}100%{transform:none}}
+.gc-cap.ready{animation:gcWiggle 1s ease-in-out infinite}
+@keyframes gcWiggle{20%{transform:rotate(-10deg) scale(1.08)}40%{transform:rotate(10deg) scale(1.08)}60%{transform:rotate(0)}}
+.gc-cap i{position:absolute;left:0;right:0;height:50%;background:var(--c);transition:transform .7s cubic-bezier(.3,1.4,.5,1),opacity .7s}
+.gc-cap i.t{top:0;border-radius:31px 31px 0 0;box-shadow:inset -5px -3px 8px rgba(0,0,0,.2),inset 5px 5px 8px rgba(255,255,255,.5)}
+.gc-cap i.b{bottom:0;border-radius:0 0 31px 31px;background:#fff;box-shadow:inset -5px -5px 8px rgba(0,0,0,.15)}
+.gc-cap .gc-in{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.8rem;opacity:0;transition:opacity .4s}
+.gc-cap.open i.t{transform:translate(-30px,-60px) rotate(-60deg);opacity:0}
+.gc-cap.open i.b{transform:translate(30px,50px) rotate(50deg);opacity:0}
+.gc-cap.open .gc-in{opacity:1;animation:gcPop .7s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes gcPop{to{transform:scale(3);}}
+.gc-cap.open{filter:drop-shadow(0 0 18px #fff3a8)}
+@media (prefers-reduced-motion:reduce){.gc-ball,.gc-crank,.gc-cap.ready{animation:none}}
+</style>
 <!-- ══ KEEPSAKE POLAROID PHOTOBOOTH ══ -->
 <section class="photobooth-section" aria-label="Birthday Keepsake Polaroid Maker">
   <div class="section-label">Capture Today's Keepsake 📸</div>
@@ -4354,12 +4615,38 @@ body.night-mode .tk-note{background:rgba(28,20,16,.9);color:#ece7e0}
   </div>
 </section>
 
-<!-- ══ BIRTHDAY CERTIFICATE ══ -->
-<section class="fun-section">
+<!-- ══ BIRTHDAY AWARD CEREMONY ══ -->
+<section class="fun-section award-section" id="awardSection">
   <div class="section-label">An Official Award 🏆</div>
   <p class="fun-intro">The committee has reached a decision.</p>
-  <canvas id="certCanvas" width="1200" height="850" role="img" aria-label="Certificate: Best Friend of the Year, awarded to Riona Quark"></canvas>
-  <button type="button" class="fun-btn" id="certBtn" onclick="showCertificate()">🏅 Claim your award</button>
+  <div class="aw-stage" id="awStage" onclick="if(!awBusy&&awIdx<0)awardStart()">
+    <div class="aw-spot l"></div><div class="aw-spot r"></div>
+    <div class="aw-curtain l"></div><div class="aw-curtain r"></div>
+    <div class="aw-suspense" id="awSuspense">✦ tap to open the curtain ✦</div>
+    <div class="aw-tilt" id="awTilt">
+      <div class="aw-cert" id="awCert">
+        <svg class="aw-frame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="1.5" y="1.5" width="97" height="97" pathLength="100"/><rect class="in" x="4" y="4" width="92" height="92" pathLength="100"/></svg>
+        <div class="aw-trophy">🏆</div>
+        <div class="aw-kick">✦ Certificate of Awesomeness ✦</div>
+        <div class="aw-to">proudly awarded to</div>
+        <div class="aw-name">Riona Quark ⚛️</div>
+        <div class="aw-title" id="awTitle"></div>
+        <div class="aw-cite" id="awCite"></div>
+        <div class="aw-foot">
+          <div class="aw-sign">
+            <svg viewBox="0 0 200 50" aria-hidden="true"><path pathLength="100" d="M5 36 C18 4 30 46 44 20 S70 8 76 30 S96 42 106 18 C113 4 119 38 131 28 S151 12 159 30 L195 22"/></svg>
+            <span>Your People, May 9</span>
+          </div>
+          <div class="aw-seal" id="awSeal"><b>⚛️</b><small>OFFICIAL</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="aw-btns">
+    <button type="button" class="fun-btn" id="awBtn" onclick="awardStart()">🥁 Open the curtain</button>
+    <button type="button" class="fun-btn" id="awDl" onclick="awardDownload()" style="display:none">⬇ Download</button>
+  </div>
+  <canvas id="certCanvas" width="1200" height="850" hidden></canvas>
 </section>
 
 <!-- QUOTE STRIP -->
@@ -4571,7 +4858,6 @@ function initBirthdayPage() {
   startTypewriter();
   startBubbles();
   initVideoStars();
-  startQuiz();
   initScratchCard();
   initOrbitStats();
   initGalleryLightbox();
@@ -4715,8 +5001,7 @@ function initAtomIntro() {
     }
     setTimeout(() => {
       intro.classList.add('atom-gone');
-      const full = document.getElementById('envLetterFull');
-      if (full) full.classList.add('show');
+      setTimeout(() => intro.classList.add('done'), 600);
     }, 900);
   }
 
@@ -4808,6 +5093,8 @@ function initAtomIntro() {
   addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat && !intro.classList.contains('done')) { e.preventDefault(); press(); } });
   addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') release(); });
 }
+
+
 initAtomIntro();
 
 function proceedFromLetter() {
@@ -5630,6 +5917,7 @@ const QUIZ_RESULTS = [
 let quizIndex = 0, quizScore = 0, quizAnswered = false;
 
 function startQuiz() {
+  if (!document.getElementById('quizBox')) return;
   quizIndex = 0; quizScore = 0; quizAnswered = false;
   document.getElementById('quizBox').style.display = 'block';
   document.getElementById('quizResult').style.display = 'none';
@@ -5687,6 +5975,7 @@ function answerQuiz(chosen, btn) {
 }
 
 function showQuizResult() {
+  if (!document.getElementById('quizBox')) return;
   document.getElementById('quizFill').style.width = '100%';
   setTimeout(() => {
     document.getElementById('quizBox').style.display = 'none';
@@ -6330,210 +6619,184 @@ const QUARK_STARS = [
   { name: 'Star 23 · Chapter 23',     msg: 'Here’s to 23 — bold, peaceful, radiant, and endlessly loved, Quark. 🌸⚛️' }
 ];
 
-let cnStars = [];
-let cnBgDust = [];
-let cnSelected = -1;
-let cnHover = -1;
-let cnCelebrated = false;
+let cnStars = [], cnSelected = -1, cnHover = -1, cnCelebrated = false;
+const cnFx = { rings: [], sparks: [], last: 0, boost: 0, yaw: 0.6, pitch: -0.25, spin: 0, tyaw: null, tpitch: null, hold: 0, drag: false };
 
-/* Star effects: ripples, sparks, comets that travel between stars, shooting stars */
-const cnFx = { ripples: [], sparks: [], comets: [], shoots: [], edges: {}, lastT: 0, nextShoot: 1.5 };
-function cnTrigger(i, prev) {
-  const s = cnStars[i]; if (!s) return;
-  cnFx.ripples.push({ x: s.x, y: s.y, life: 0 }, { x: s.x, y: s.y, life: -0.18 });
-  for (let k = 0; k < 14; k++) {
-    const a = Math.random() * 6.283, v = 30 + Math.random() * 90;
-    cnFx.sparks.push({ x: s.x, y: s.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0, max: .6 + Math.random() * .6 });
-  }
-  if (prev >= 0 && prev !== i && cnStars[prev]) cnFx.comets.push({ a: prev, b: i, p: 0 });
-}
-
+/* QUARK GLOBE — 23 stars on a draggable 3D sphere, lit along a golden spiral */
 function initConstellation() {
   const canvas = document.getElementById('constellationCanvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
   const wrap = canvas.parentElement;
+  const N = QUARK_STARS.length, GA = Math.PI * (3 - Math.sqrt(5));
+  let W = 0, H = 0, cx = 0, cy = 0, R = 100;
 
-  function buildCoords() {
-    const W = canvas.width;
-    const H = canvas.height;
-    const cx = W / 2;
-    const cy = H * 0.52;
-    const scaleX = Math.min(W * 0.36, 260);
-    const scaleY = Math.min(H * 0.36, 130);
-
-    const existingDiscovered = cnStars.map(s => s.discovered);
-    cnStars = QUARK_STARS.map((item, i) => {
-      let x, y;
-      if (i < 18) {
-        const t = (i / 18) * Math.PI * 2;
-        const hx = 16 * Math.pow(Math.sin(t), 3) / 16;
-        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 16;
-        x = cx + hx * scaleX;
-        y = cy + hy * scaleY;
-      } else {
-        const k = i - 18;
-        const angle = (k / 5) * Math.PI * 2 - Math.PI / 2;
-        x = cx + Math.cos(angle) * (scaleX * 0.34);
-        y = cy + Math.sin(angle) * (scaleY * 0.34) - 6;
-      }
-      return {
-        ...item,
-        x, y,
-        phase: Math.random() * Math.PI * 2,
-        discovered: existingDiscovered[i] || false
-      };
-    });
-
-    cnBgDust = Array.from({ length: 85 }, () => ({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      r: 0.5 + Math.random() * 1.4,
-      p: Math.random() * Math.PI * 2
-    }));
-  }
+  cnStars = QUARK_STARS.map((it, i) => {
+    const y = 1 - 2 * (i + 0.5) / N, r = Math.sqrt(1 - y * y), th = i * GA;
+    return { ...it, ux: Math.cos(th) * r, uy: y, uz: Math.sin(th) * r, discovered: false, sx: 0, sy: 0, sz: 0, sc: 1, ph: Math.random() * 6.28 };
+  });
+  const dust = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), r: .4 + Math.random() * 1.1, p: Math.random() * 6.28 }));
 
   function resize() {
-    const rect = wrap.getBoundingClientRect();
-    canvas.width  = Math.max(300, Math.round(rect.width));
-    canvas.height = Math.max(260, Math.round(rect.height));
-    buildCoords();
+    const b = wrap.getBoundingClientRect();
+    W = canvas.width = Math.max(300, Math.round(b.width));
+    H = canvas.height = Math.max(260, Math.round(b.height));
+    cx = W / 2; cy = H / 2 + 4; R = Math.min(W * 0.36, H * 0.4);
   }
   resize();
   window.addEventListener('resize', resize);
+  canvas.style.touchAction = 'pan-y';
 
-  function findNearestStar(clientX, clientY) {
-    const rect = canvas.getBoundingClientRect();
-    const x = (clientX - rect.left) * (canvas.width / rect.width);
-    const y = (clientY - rect.top) * (canvas.height / rect.height);
-    let best = -1, bestDist = 28;
-    cnStars.forEach((s, i) => {
-      const d = Math.hypot(s.x - x, s.y - y);
-      if (d < bestDist) { bestDist = d; best = i; }
-    });
+  function rot(x, y, z, yaw, pitch) {
+    const cY = Math.cos(yaw), sY = Math.sin(yaw), cP = Math.cos(pitch), sP = Math.sin(pitch);
+    const x1 = x * cY + z * sY, z1 = -x * sY + z * cY;
+    return [x1, y * cP - z1 * sP, y * sP + z1 * cP];
+  }
+  function proj(x, y, z) {
+    const [a, b, c] = rot(x, y, z, cnFx.yaw, cnFx.pitch), p = 1 / (1 - 0.28 * c);
+    return [cx + a * R * p, cy - b * R * p, c, p];
+  }
+  function pick(clientX, clientY) {
+    const bb = canvas.getBoundingClientRect();
+    const x = (clientX - bb.left) * (W / bb.width), y = (clientY - bb.top) * (H / bb.height);
+    let best = -1, bd = 24;
+    cnStars.forEach((s, i) => { if (s.sz < -0.2) return; const d = Math.hypot(s.sx - x, s.sy - y); if (d < bd) { bd = d; best = i; } });
     return best;
   }
 
-  canvas.addEventListener('mousemove', (e) => {
-    cnHover = findNearestStar(e.clientX, e.clientY);
-    canvas.style.cursor = cnHover >= 0 ? 'pointer' : 'default';
+  let lx = 0, ly = 0, moved = 0, lt = 0;
+  canvas.addEventListener('pointerdown', e => {
+    cnFx.drag = true; moved = 0; lx = e.clientX; ly = e.clientY; lt = performance.now();
+    cnFx.tyaw = cnFx.tpitch = null;
+    try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
   });
-  canvas.addEventListener('mouseleave', () => { cnHover = -1; });
-  canvas.addEventListener('click', (e) => {
-    const hit = findNearestStar(e.clientX, e.clientY);
-    if (hit >= 0) activateStar(hit);
+  canvas.addEventListener('pointermove', e => {
+    if (!cnFx.drag) { cnHover = pick(e.clientX, e.clientY); canvas.style.cursor = cnHover >= 0 ? 'pointer' : 'grab'; return; }
+    const dx = e.clientX - lx, dy = e.clientY - ly, now = performance.now(), dt = Math.max(0.008, (now - lt) / 1000);
+    lx = e.clientX; ly = e.clientY; lt = now; moved += Math.abs(dx) + Math.abs(dy);
+    cnFx.yaw += dx * 0.009;
+    cnFx.pitch = Math.max(-1.1, Math.min(1.1, cnFx.pitch + dy * 0.006));
+    cnFx.spin = Math.max(-5, Math.min(5, dx * 0.009 / dt));
+    cnFx.hold = 0;
   });
+  const up = e => {
+    if (!cnFx.drag) return;
+    cnFx.drag = false;
+    if (e.type === 'pointerup' && moved < 6) { const h = pick(e.clientX, e.clientY); if (h >= 0) activateStar(h); }
+  };
+  canvas.addEventListener('pointerup', up);
+  canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('pointerleave', () => { cnHover = -1; });
+
+  const shortest = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
 
   function draw(ts) {
-    const W = canvas.width, H = canvas.height, t = ts * 0.001;
-    const dt = Math.min(.05, cnFx.lastT ? t - cnFx.lastT : .016); cnFx.lastT = t;
+    const now = ts / 1000, dt = Math.min(0.05, cnFx.last ? now - cnFx.last : 0.016); cnFx.last = now;
+    const found = cnStars.filter(s => s.discovered).length, done = found === N;
+    cnFx.boost += ((done ? 1 : 0) - cnFx.boost) * dt * 1.5;
+
+    // camera motion
+    if (cnFx.tyaw !== null) {
+      const dy = shortest(cnFx.yaw, cnFx.tyaw), dp = cnFx.tpitch - cnFx.pitch, k = Math.min(1, dt * 5);
+      cnFx.yaw += dy * k; cnFx.pitch += dp * k;
+      if (Math.abs(dy) < 0.01 && Math.abs(dp) < 0.01) { cnFx.tyaw = cnFx.tpitch = null; cnFx.hold = 2.8; }
+    } else if (!cnFx.drag) {
+      if (cnFx.hold > 0) cnFx.hold -= dt;
+      else { cnFx.yaw += (0.28 * (1 + cnFx.boost * 1.6) + cnFx.spin) * dt; cnFx.pitch += (-0.25 - cnFx.pitch) * dt * 0.8; }
+      cnFx.spin *= Math.exp(-dt * 2.2);
+    }
+
     ctx.clearRect(0, 0, W, H);
-
-    [[.3 + .1 * Math.sin(t * .2), .4, '181,101,76', .14], [.7 + .1 * Math.cos(t * .17), .62, '201,148,58', .11]].forEach(([nx, ny, c, al]) => {
-      const g = ctx.createRadialGradient(W * nx, H * ny, 0, W * nx, H * ny, W * .45);
-      g.addColorStop(0, `rgba(${c},${al})`); g.addColorStop(1, `rgba(${c},0)`);
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    });
-    cnBgDust.forEach(d => {
-      ctx.fillStyle = `rgba(239,231,220,${(0.2 + 0.5 * (0.5 + 0.5 * Math.sin(t * 1.5 + d.p))).toFixed(2)})`;
-      ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, 6.283); ctx.fill();
+    dust.forEach(d => {
+      ctx.fillStyle = `rgba(239,231,220,${(0.15 + 0.5 * (0.5 + 0.5 * Math.sin(now * 1.4 + d.p))).toFixed(2)})`;
+      ctx.beginPath(); ctx.arc(d.x * W, d.y * H, d.r, 0, 6.283); ctx.fill();
     });
 
-    cnFx.nextShoot -= dt;
-    if (cnFx.nextShoot <= 0) {
-      cnFx.nextShoot = 3 + Math.random() * 3;
-      cnFx.shoots.push({ x: Math.random() * W * .6, y: Math.random() * H * .35, vx: 260 + Math.random() * 120, vy: 120 + Math.random() * 80, life: 0 });
-    }
-    cnFx.shoots = cnFx.shoots.filter(s => s.life < 1);
-    cnFx.shoots.forEach(s => {
-      s.life += dt * 1.1; s.x += s.vx * dt; s.y += s.vy * dt;
-      const tx = s.x - s.vx * .18, ty = s.y - s.vy * .18, g = ctx.createLinearGradient(s.x, s.y, tx, ty);
-      g.addColorStop(0, `rgba(255,240,200,${Math.max(0, 1 - s.life)})`); g.addColorStop(1, 'rgba(255,240,200,0)');
-      ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(tx, ty); ctx.stroke();
-    });
+    // sphere body + halo
+    const halo = ctx.createRadialGradient(cx, cy, R * 0.8, cx, cy, R * (1.55 + cnFx.boost * 0.35));
+    halo.addColorStop(0, `rgba(230,185,99,${0.1 + found / 23 * 0.22 + cnFx.boost * 0.15})`); halo.addColorStop(1, 'rgba(230,185,99,0)');
+    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(cx, cy, R * 1.7, 0, 6.283); ctx.fill();
+    const body = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R);
+    body.addColorStop(0, 'rgba(120,70,55,.55)'); body.addColorStop(1, 'rgba(25,14,10,.7)');
+    ctx.fillStyle = body; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.fill();
+    ctx.strokeStyle = `rgba(${done ? '255,225,150' : '223,154,134'},${done ? 0.7 : 0.28})`; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.stroke();
 
-    const done = cnStars.length > 0 && cnStars.every(s => s.discovered);
-    ctx.save();
-    if (done) {
-      const bt = 1 + .03 * Math.pow(Math.max(0, Math.sin(t * 4)), 4);
-      ctx.translate(W / 2, H * .52); ctx.scale(bt, bt); ctx.translate(-W / 2, -H * .52);
-    }
-    const P = i => { const s = cnStars[i]; return [s.x + Math.sin(t * .6 + s.phase) * 1.6, s.y + Math.cos(t * .5 + s.phase) * 1.6]; };
-    const edges = [];
-    for (let i = 0; i < 18; i++) edges.push([i, (i + 1) % 18]);
-    for (let i = 18; i < 23; i++) edges.push([i, 18 + ((i - 18 + 1) % 5)]);
-    edges.forEach(([a, b]) => {
-      if (!cnStars[a] || !cnStars[b]) return;
-      const A = P(a), B = P(b), k = a + '-' + b;
-      ctx.strokeStyle = 'rgba(223,154,134,.12)'; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
-      let p = cnFx.edges[k] || 0;
-      if (cnStars[a].discovered && cnStars[b].discovered) p = Math.min(1, p + dt * 1.8);
-      cnFx.edges[k] = p;
-      if (p > 0) {
-        ctx.strokeStyle = 'rgba(230,185,99,.6)'; ctx.lineWidth = 1.6; ctx.shadowColor = 'rgba(230,185,99,.8)'; ctx.shadowBlur = 8;
-        ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(A[0] + (B[0] - A[0]) * p, A[1] + (B[1] - A[1]) * p); ctx.stroke(); ctx.shadowBlur = 0;
-      }
+    // wireframe
+    const seg = (a, b) => {
+      const z = (a[2] + b[2]) / 2, al = 0.03 + 0.16 * (z + 1) / 2;
+      ctx.strokeStyle = `rgba(223,154,134,${al.toFixed(3)})`;
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+    };
+    ctx.lineWidth = 1;
+    [-60, -30, 0, 30, 60].forEach(lat => {
+      const yy = Math.sin(lat * Math.PI / 180), rr = Math.cos(lat * Math.PI / 180); let prev = null;
+      for (let k = 0; k <= 48; k++) { const t = k / 48 * 6.283, p = proj(Math.cos(t) * rr, yy, Math.sin(t) * rr); if (prev) seg(prev, p); prev = p; }
     });
-
-    if (done) {
-      for (let k = 0; k < 10; k++) {
-        const u = (((t * .22 - k * .005) % 1) + 1) % 1 * 18, i = Math.floor(u), f = u - i, A = P(i % 18), B = P((i + 1) % 18);
-        ctx.fillStyle = `rgba(255,240,190,${((1 - k / 10) * .9).toFixed(2)})`;
-        ctx.beginPath(); ctx.arc(A[0] + (B[0] - A[0]) * f, A[1] + (B[1] - A[1]) * f, 3.6 - k * .25, 0, 6.283); ctx.fill();
+    for (let m = 0; m < 8; m++) {
+      const lon = m / 8 * Math.PI; let prev = null;
+      for (let k = 0; k <= 48; k++) {
+        const t = k / 48 * 6.283, p = proj(Math.cos(t) * Math.cos(lon), Math.sin(t), Math.cos(t) * Math.sin(lon));
+        if (prev) seg(prev, p); prev = p;
       }
     }
 
-    cnFx.comets = cnFx.comets.filter(c => c.p < 1);
-    cnFx.comets.forEach(c => {
-      c.p += dt * 2.2;
-      const A = P(c.a), B = P(c.b);
-      for (let k = 0; k < 8; k++) {
-        const q = Math.max(0, c.p - k * .04);
-        ctx.fillStyle = `rgba(255,240,190,${((1 - k / 8) * .9).toFixed(2)})`;
-        ctx.beginPath(); ctx.arc(A[0] + (B[0] - A[0]) * q, A[1] + (B[1] - A[1]) * q, 4 - k * .4, 0, 6.283); ctx.fill();
-      }
-    });
+    cnStars.forEach(s => { const p = proj(s.ux, s.uy, s.uz); s.sx = p[0]; s.sy = p[1]; s.sz = p[2]; s.sc = p[3]; });
 
-    cnStars.forEach((s, i) => {
-      const [x, y] = P(i);
-      const wave = done ? .5 + .5 * Math.sin(t * 3 - i * .45) : .5 + .5 * Math.sin(t * 2.2 + s.phase);
+    // golden spiral threads between lit neighbours
+    ctx.lineWidth = 1.7; ctx.shadowColor = 'rgba(230,185,99,.8)'; ctx.shadowBlur = 8;
+    for (let i = 0; i < N - 1; i++) {
+      const a = cnStars[i], b = cnStars[i + 1]; if (!a.discovered || !b.discovered) continue;
+      let prev = null;
+      for (let k = 0; k <= 6; k++) {
+        const f = k / 6; let x = a.ux + (b.ux - a.ux) * f, y = a.uy + (b.uy - a.uy) * f, z = a.uz + (b.uz - a.uz) * f;
+        const l = Math.hypot(x, y, z) || 1, p = proj(x / l, y / l, z / l);
+        if (prev) { ctx.strokeStyle = `rgba(255,225,150,${(0.12 + 0.6 * (p[2] + 1) / 2).toFixed(2)})`; ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); }
+        prev = p;
+      }
+    }
+    ctx.shadowBlur = 0;
+
+    // stars, back to front
+    [...cnStars.keys()].sort((a, b) => cnStars[a].sz - cnStars[b].sz).forEach(i => {
+      const s = cnStars[i], front = (s.sz + 1) / 2, vis = 0.3 + 0.7 * front;
       const isSel = i === cnSelected, isHov = i === cnHover;
-      const radius = isSel ? 7 : isHov ? 6 : s.discovered ? 5 : 3.6 + wave * 1.1;
-      const glowR = isSel ? 30 : s.discovered ? 16 + wave * 6 : 13;
-      const grad = ctx.createRadialGradient(x, y, 0, x, y, glowR);
-      if (isSel || s.discovered) {
-        grad.addColorStop(0, 'rgba(255,235,175,0.95)'); grad.addColorStop(0.4, 'rgba(201,148,58,0.45)'); grad.addColorStop(1, 'rgba(181,101,76,0)');
-      } else {
-        grad.addColorStop(0, 'rgba(239,231,220,0.8)'); grad.addColorStop(0.5, 'rgba(181,101,76,0.28)'); grad.addColorStop(1, 'rgba(181,101,76,0)');
-      }
-      ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(x, y, glowR, 0, 6.283); ctx.fill();
-      ctx.fillStyle = isSel ? '#fff9e6' : s.discovered ? '#f7d58b' : '#efe7dc';
-      ctx.beginPath(); ctx.arc(x, y, radius, 0, 6.283); ctx.fill();
-      if (s.discovered || isSel || isHov) {
-        const L = 9 + wave * 9 + (isSel ? 6 : 0);
-        ctx.strokeStyle = 'rgba(255,240,190,.75)'; ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.moveTo(x - L, y); ctx.lineTo(x + L, y); ctx.moveTo(x, y - L); ctx.lineTo(x, y + L); ctx.stroke();
+      const tw = 0.5 + 0.5 * Math.sin(now * 2.2 + s.ph);
+      const r = (isSel ? 7.5 : isHov ? 6.5 : s.discovered ? 5 : 3.2 + tw * 0.9) * s.sc;
+      const gr = (isSel ? 30 : s.discovered ? 18 : 11) * s.sc;
+      const col = s.discovered ? '255,222,140' : '239,231,220';
+      ctx.globalAlpha = vis;
+      const g = ctx.createRadialGradient(s.sx, s.sy, 0, s.sx, s.sy, gr);
+      g.addColorStop(0, `rgba(${col},.9)`); g.addColorStop(1, `rgba(${col},0)`);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(s.sx, s.sy, gr, 0, 6.283); ctx.fill();
+      ctx.fillStyle = isSel ? '#fffaf0' : s.discovered ? '#ffe7a8' : '#efe7dc';
+      ctx.beginPath(); ctx.arc(s.sx, s.sy, r, 0, 6.283); ctx.fill();
+      if (s.discovered || isHov || isSel) {
+        const L = (7 + tw * 6) * s.sc;
+        ctx.strokeStyle = 'rgba(255,240,190,.7)'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(s.sx - L, s.sy); ctx.lineTo(s.sx + L, s.sy); ctx.moveTo(s.sx, s.sy - L); ctx.lineTo(s.sx, s.sy + L); ctx.stroke();
+        if (s.sz > 0) { ctx.fillStyle = 'rgba(250,240,225,.85)'; ctx.font = '8px "Space Mono", monospace'; ctx.textAlign = 'center'; ctx.fillText(String(i + 1).padStart(2, '0'), s.sx, s.sy - 13 * s.sc); }
       }
       if (isSel) {
-        ctx.save(); ctx.translate(x, y); ctx.rotate(t * 1.2); ctx.setLineDash([4, 5]);
-        ctx.strokeStyle = 'rgba(255,235,175,.8)'; ctx.beginPath(); ctx.arc(0, 0, 14 + wave * 3, 0, 6.283); ctx.stroke(); ctx.restore();
+        ctx.save(); ctx.translate(s.sx, s.sy); ctx.rotate(now * 2); ctx.setLineDash([3, 4]);
+        ctx.strokeStyle = 'rgba(255,235,175,.9)'; ctx.beginPath(); ctx.arc(0, 0, 15 * s.sc, 0, 6.283); ctx.stroke(); ctx.restore();
       }
+      ctx.globalAlpha = 1;
     });
 
-    cnFx.ripples = cnFx.ripples.filter(r => r.life < 1);
-    cnFx.ripples.forEach(r => {
-      r.life += dt * 1.2; if (r.life < 0) return;
-      ctx.strokeStyle = `rgba(255,235,175,${((1 - r.life) * .8).toFixed(2)})`; ctx.lineWidth = 2 * (1 - r.life) + .5;
-      ctx.beginPath(); ctx.arc(r.x, r.y, 6 + r.life * 60, 0, 6.283); ctx.stroke();
+    // ripples + sparks
+    cnFx.rings = cnFx.rings.filter(r => r.life < 1);
+    cnFx.rings.forEach(r => {
+      r.life += dt * 1.2; if (r.life < 0) return; const s = cnStars[r.i];
+      ctx.strokeStyle = `rgba(255,235,175,${((1 - r.life) * .85).toFixed(2)})`; ctx.lineWidth = 2 * (1 - r.life) + .5;
+      ctx.beginPath(); ctx.arc(s.sx, s.sy, 6 + r.life * 55, 0, 6.283); ctx.stroke();
     });
     cnFx.sparks = cnFx.sparks.filter(p => p.life < p.max);
     cnFx.sparks.forEach(p => {
-      p.life += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= .96; p.vy *= .96;
+      p.life += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= .95; p.vy *= .95;
       ctx.fillStyle = `rgba(255,225,150,${Math.max(0, 1 - p.life / p.max).toFixed(2)})`;
       ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, 6.283); ctx.fill();
     });
-    ctx.restore();
 
     requestAnimationFrame(draw);
   }
@@ -6542,42 +6805,36 @@ function initConstellation() {
 
 function updateConstellationUI() {
   const count = cnStars.filter(s => s.discovered).length;
-  const countEl = document.getElementById('constellationCount');
-  if (countEl) {
-    countEl.textContent = count === 23
-      ? '✨ All 23 Stars Illuminated · Quark Constellation Complete!'
-      : `✦ Stars Discovered: ${count} / 23`;
-  }
-  if (count === 23 && !cnCelebrated) {
-    cnCelebrated = true;
-    if (typeof burstConfetti === 'function') burstConfetti();
-  }
+  const el = document.getElementById('constellationCount');
+  if (el) el.textContent = count === 23 ? '🌐 Globe Fully Lit · All 23 Stars Found!' : `🌐 Stars Lit: ${count} / 23`;
+  if (count === 23 && !cnCelebrated) { cnCelebrated = true; if (typeof launchConfetti === 'function') launchConfetti(); }
 }
 
-function activateStar(index) {
-  if (!cnStars[index]) return;
-  const prevStar = cnSelected;
-  cnSelected = index;
-  cnStars[index].discovered = true;
-  cnTrigger(index, prevStar);
-  const nameEl = document.getElementById('cnStarName');
-  const msgEl  = document.getElementById('cnStarMsg');
-  if (nameEl) nameEl.textContent = `✦ ${cnStars[index].name} ✦`;
-  if (msgEl)  msgEl.textContent  = `"${cnStars[index].msg}"`;
-  playSoftChime(523.25 + (index % 8) * 55);
+function activateStar(index, quiet) {
+  const s = cnStars[index]; if (!s) return;
+  cnSelected = index; s.discovered = true;
+  if (!quiet) {
+    const h = Math.hypot(s.ux, s.uz);
+    cnFx.tyaw = Math.atan2(-s.ux, s.uz); cnFx.tpitch = Math.atan2(s.uy, h);
+  }
+  cnFx.rings.push({ i: index, life: 0 }, { i: index, life: -0.18 });
+  for (let k = 0; k < 14; k++) { const a = Math.random() * 6.283, v = 30 + Math.random() * 90; cnFx.sparks.push({ x: s.sx, y: s.sy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0, max: .5 + Math.random() * .6 }); }
+  const n = document.getElementById('cnStarName'), m = document.getElementById('cnStarMsg');
+  if (n) n.textContent = `✦ ${s.name} ✦`;
+  if (m) m.textContent = `"${s.msg}"`;
+  if (typeof playSoftChime === 'function') playSoftChime(523.25 + (index % 8) * 55);
   updateConstellationUI();
 }
 
 function selectNextStar() {
   if (!cnStars.length) return;
-  const nextUndiscovered = cnStars.findIndex((s, i) => !s.discovered && i > cnSelected);
-  const fallback = cnStars.findIndex(s => !s.discovered);
-  const target = nextUndiscovered >= 0 ? nextUndiscovered : (fallback >= 0 ? fallback : (cnSelected + 1) % cnStars.length);
-  activateStar(target);
+  let i = cnStars.findIndex((s, k) => !s.discovered && k > cnSelected);
+  if (i < 0) i = cnStars.findIndex(s => !s.discovered);
+  activateStar(i >= 0 ? i : (cnSelected + 1) % cnStars.length);
 }
 
 function revealAllStars() {
-  cnStars.forEach((s, i) => { if (!s.discovered) setTimeout(() => activateStar(i), i * 85); });
+  cnStars.forEach((s, i) => { if (!s.discovered) setTimeout(() => activateStar(i, i < cnStars.length - 1), i * 85); });
 }
 
 /* ══════════════════════════════════════════
@@ -7243,9 +7500,89 @@ function buildBalloons() {
 /* ══════════════════════════════════════════
    BIRTHDAY CERTIFICATE
 ══════════════════════════════════════════ */
-function drawCertificate() {
-  const c = document.getElementById('certCanvas');
-  const x = c.getContext('2d');
+/* ══ AWARD CEREMONY ══ */
+const AWARDS = [
+  ['Best Friend of the Year', 'for outstanding laughing, fearless loving, and being the rarest particle in the known universe.'],
+  ['Chakkarai Muthey Champion', 'for sweetness exceeding the legal limit of one Gulab Jamun per person.'],
+  ['Fun-Sized Powerhouse', 'for being the shortest in the room and the tallest in every heart.'],
+  ['Boldest Girl Alive', 'for surviving 100% of her hardest days. The committee is still taking notes.'],
+  ['Comfort Zone Specialist', 'for making people feel at home faster than the Wi-Fi connects.'],
+  ['Official Quark of the Universe', 'for being so rare that physicists are still looking for another one.']
+];
+let awIdx = -1, awBusy = false;
+const awE = id => document.getElementById(id);
+function awDrum(ms) {
+  try {
+    const c = ensureMusicCtx(); if (!c) return;
+    const n = Math.floor(ms / 55);
+    for (let i = 0; i < n; i++) {
+      const t = c.currentTime + i * 0.055, o = c.createOscillator(), g = c.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(55, t + .05);
+      g.gain.setValueAtTime(0.03 + 0.08 * i / n, t); g.gain.exponentialRampToValueAtTime(0.0001, t + .05);
+      o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + .06);
+    }
+  } catch (e) {}
+}
+function awFanfare() {
+  [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => setTimeout(() => { try { playMusicBoxNote(f, 1.2, 0.09); } catch (e) {} }, i * 130));
+}
+function awRender() {
+  const [t, c] = AWARDS[awIdx];
+  let k = 0;
+  awE('awTitle').innerHTML = t.split(' ').map(w => '<span class="w">' + [...w].map(ch => `<span class="ch" style="animation-delay:${(1.5 + (k++) * 0.05).toFixed(2)}s">${ch}</span>`).join('') + '</span>').join('');
+  awE('awCite').textContent = c;
+}
+function awardStart() {
+  if (awBusy) return; awBusy = true;
+  const st = awE('awStage'), sus = awE('awSuspense'), cert = awE('awCert'), btn = awE('awBtn'), dl = awE('awDl');
+  const first = !st.classList.contains('open');
+  btn.disabled = true; dl.style.display = 'none';
+  if (awIdx >= AWARDS.length - 1) { awBusy = false; return; }
+  awIdx++;
+  cert.classList.remove('show'); void cert.offsetWidth;
+  const reveal = delay => setTimeout(() => {
+    sus.textContent = ''; sus.className = 'aw-suspense';
+    awRender(); cert.classList.add('show'); st.classList.add('live');
+    setTimeout(() => {
+      st.classList.remove('shake'); void st.offsetWidth; st.classList.add('shake');
+      if (typeof launchConfetti === 'function') launchConfetti();
+      awFanfare();
+    }, 4150);
+    setTimeout(() => {
+      awBusy = false; dl.style.display = '';
+      if (awIdx >= AWARDS.length - 1) { btn.disabled = true; btn.textContent = '🏆 All awards given'; }
+      else { btn.disabled = false; btn.textContent = 'Next award →'; }
+    }, 5000);
+  }, delay);
+  if (first) {
+    sus.className = 'aw-suspense pulse'; sus.textContent = '🥁 The committee has reached a decision…';
+    awDrum(2500);
+    [['3', 2600], ['2', 3200], ['1', 3800]].forEach(([n, t]) => setTimeout(() => { sus.className = 'aw-suspense'; void sus.offsetWidth; sus.className = 'aw-suspense big'; sus.textContent = n; }, t));
+    setTimeout(() => { sus.textContent = ''; sus.className = 'aw-suspense'; st.classList.add('open', 'live'); }, 4400);
+    reveal(5100);
+  } else {
+    sus.className = 'aw-suspense pulse'; sus.textContent = 'And the next award goes to…';
+    awDrum(1300);
+    reveal(1500);
+  }
+}
+function awInit() {
+  const st = awE('awStage'), tilt = awE('awTilt'), cert = awE('awCert');
+  if (!st) return;
+  for (let i = 0; i < 16; i++) {
+    const s = document.createElement('span'); s.className = 'aw-spark'; s.textContent = '✦';
+    s.style.cssText = `left:${Math.random() * 94}%;top:${Math.random() * 92}%;font-size:${8 + Math.random() * 12}px;animation-delay:${(Math.random() * 2.6).toFixed(2)}s`;
+    st.appendChild(s);
+  }
+  st.addEventListener('pointermove', e => {
+    const r = tilt.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    tilt.style.transform = `rotateX(${((0.5 - y) * 12).toFixed(1)}deg) rotateY(${((x - 0.5) * 14).toFixed(1)}deg)`;
+    cert.style.setProperty('--mx', (x * 100) + '%'); cert.style.setProperty('--my', (y * 100) + '%');
+  });
+  st.addEventListener('pointerleave', () => { tilt.style.transform = ''; });
+}
+function awardDownload() {
+  const c = awE('certCanvas'), x = c.getContext('2d'), [t, cite] = AWARDS[awIdx < 0 ? 0 : awIdx];
   x.fillStyle = '#fffef9'; x.fillRect(0, 0, 1200, 850);
   x.strokeStyle = '#c9943a'; x.lineWidth = 12; x.strokeRect(30, 30, 1140, 790);
   x.lineWidth = 2; x.strokeRect(52, 52, 1096, 746);
@@ -7254,33 +7591,137 @@ function drawCertificate() {
   const serif = "'Fraunces', serif";
   line('🏆', 160, '80px serif', '#c9943a');
   line('CERTIFICATE OF AWESOMENESS', 235, "28px 'Space Mono', monospace", '#88736c');
-  line('Best Friend of the Year', 345, `italic 600 78px ${serif}`, '#b5654c');
+  line(t, 345, `italic 600 ${t.length > 24 ? 62 : 78}px ${serif}`, '#b5654c');
   line('proudly awarded to', 420, `italic 32px ${serif}`, '#88736c');
   line('Riona Quark ⚛️', 510, `600 72px ${serif}`, '#38302c');
-  line('for outstanding laughing, fearless loving,', 590, `32px ${serif}`, '#38302c');
-  line('and being the rarest particle in the known universe.', 635, `32px ${serif}`, '#38302c');
+  const words = cite.split(' '), half = Math.ceil(words.length / 2);
+  line(words.slice(0, half).join(' '), 590, `32px ${serif}`, '#38302c');
+  line(words.slice(half).join(' '), 635, `32px ${serif}`, '#38302c');
   line('May 9  ·  Signed, Your People 🌸', 740, `italic 30px ${serif}`, '#88736c');
+  const a = document.createElement('a'); a.download = 'Riona-' + t.replace(/\W+/g, '-') + '.png'; a.href = c.toDataURL('image/png'); a.click();
 }
-async function showCertificate() {
-  const c = document.getElementById('certCanvas');
-  const btn = document.getElementById('certBtn');
-  if (c.style.display === 'block') {
-    const a = document.createElement('a');
-    a.download = 'Riona-Best-Friend-Award.png';
-    a.href = c.toDataURL('image/png');
-    a.click();
-    return;
-  }
-  try { await document.fonts.ready; } catch (e) {}
-  drawCertificate();
-  c.style.display = 'block';
-  btn.textContent = '⬇ Download certificate';
-  launchConfetti();
-}
+awInit();
+
 buildLetters();
 buildBalloons();
 
 </script>
+<script>
+/* ══ SNACK ATTACK — tap the good stuff, dodge the nonsense ══ */
+(function () {
+  const cv = document.getElementById('qgCanvas'); if (!cv) return;
+  const ctx = cv.getContext('2d'), W = 520, H = 420;
+  const btn = document.getElementById('qgBtn'), msg = document.getElementById('qgMsg');
+  const res = document.getElementById('qgResult'), rT = document.getElementById('qgRTitle'), rD = document.getElementById('qgRDesc');
+  const GOOD = [
+    ['🍮', 'Sweet like you. Gulab Jamun secured.'], ['🍬', 'Chakkarai Muthey caught. The nickname is canon.'],
+    ['🥮', 'Ladoo: round, golden, unbeatable.'], ['🎂', 'Cake caught. Candles: ' + AGE + '. Wishes: all.'],
+    ['🫂', 'Sister hug received. Firstborn duties paused.'], ['🍛', 'A proper meal! Eat well, as instructed.'],
+    ['😴', 'Good sleep acquired. Doctor Quark approves.'], ['🙏', 'Prayers caught. Dad and Mummy are proud.'],
+    ['🌸', 'Compliment caught: boldest girl alive.']
+  ];
+  const BAD = [
+    ['🌀', 'Overthinking?! Tapped it yourself, Quark. -15'], ['🥱', 'Skipped meal! Mummy is calling. -15'],
+    ['📏', 'Height joke! Fun-sized, thank you. -15'], ['🪫', 'Low battery. Eat a ladoo to recharge. -15'],
+    ['📅', 'Monday?! Nobody tapped that on purpose. -15'], ['🙄', 'Bad vibes belong outside the door. -15']
+  ];
+  const TITLES = [
+    [0, '😴 Sleepy Quark', 'Eat something and try again. Doctor Quark orders it.'],
+    [100, '🍬 Snack Apprentice', 'Decent reflexes, great appetite. Keep going.'],
+    [220, '🍮 Gulab Jamun Gladiator', 'Sweet tooth, steel nerves. Respect.'],
+    [360, '👑 Chakkarai Muthey Champion', 'Shortest in the room, tallest on the leaderboard.']
+  ];
+  let state = 'idle', items = [], pops = [], bits = [], score = 0, left = 30, combo = 0, spawn = 0, last = 0, flash = 0, best = 0;
+  try { best = +localStorage.getItem('quarkSnackBest') || 0; } catch (e) {}
+  const stars = Array.from({ length: 40 }, () => [Math.random() * W, Math.random() * H, Math.random() * 1.4 + .3]);
+
+  function say(t) { msg.textContent = t; }
+  function spawnItem() {
+    const t = Math.min(1, (30 - left) / 30), r = Math.random(); let it;
+    if (r < 0.06) it = { e: '⚛️', q: 'GOLDEN QUARK! The rarest particle. +40', good: true, gold: true };
+    else if (r < 0.28 + t * 0.12) { const b = BAD[Math.floor(Math.random() * BAD.length)]; it = { e: b[0], q: b[1], good: false }; }
+    else { const g = GOOD[Math.floor(Math.random() * GOOD.length)]; it = { e: g[0], q: g[1], good: true }; }
+    Object.assign(it, { x: 40 + Math.random() * (W - 80), y: -30, vy: 90 + t * 110 + Math.random() * 40, vx: (Math.random() - .5) * 40, rot: Math.random() * 6, vr: (Math.random() - .5) * 3 });
+    items.push(it);
+  }
+  function burst(x, y, c) {
+    for (let i = 0; i < 12; i++) { const a = Math.random() * 6.283, v = 60 + Math.random() * 120; bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0, c }); }
+  }
+  function start() {
+    state = 'play'; items = []; pops = []; bits = []; score = 0; left = 30; combo = 0; spawn = 0; flash = 0;
+    res.classList.remove('show'); btn.style.display = 'none'; say('Go go go! Tap the good stuff.');
+    last = performance.now(); requestAnimationFrame(loop);
+  }
+  function end() {
+    state = 'over';
+    const t = [...TITLES].reverse().find(x => score >= x[0]);
+    const isBest = score > best;
+    if (isBest) { best = score; try { localStorage.setItem('quarkSnackBest', best); } catch (e) {} }
+    rT.textContent = t[1];
+    rD.textContent = `${score} points. ${t[2]} ${isBest ? 'New personal best! 🎉' : 'Best: ' + best + '.'}`;
+    res.classList.add('show'); btn.textContent = '↺ Play again'; btn.style.display = 'block';
+    say(score >= 220 ? 'Quark wins. The snacks bow to you. 👑' : 'Time! The snacks have left the building.');
+    if (score >= 220 && typeof launchConfetti === 'function') launchConfetti();
+    draw();
+  }
+  function tap(e) {
+    if (state !== 'play') return;
+    const b = cv.getBoundingClientRect(), x = (e.clientX - b.left) * (W / b.width), y = (e.clientY - b.top) * (H / b.height);
+    for (let i = items.length - 1; i >= 0; i--) {
+      const it = items[i]; if (Math.hypot(it.x - x, it.y - y) > 38) continue;
+      items.splice(i, 1);
+      if (it.good) {
+        const pts = it.gold ? 40 : 10 + Math.min(combo, 10) * 2; combo++; score += pts;
+        pops.push({ x: it.x, y: it.y, t: '+' + pts, c: '#ffe08a', life: 0 }); burst(it.x, it.y, '255,225,150');
+        if (typeof playSoftChime === 'function') { try { playSoftChime(523 + Math.min(combo, 8) * 60); } catch (_) {} }
+        say(combo >= 5 ? `${combo}x combo! ${it.q}` : it.q);
+      } else {
+        score = Math.max(0, score - 15); combo = 0; flash = 1;
+        pops.push({ x: it.x, y: it.y, t: '-15', c: '#ff8a6e', life: 0 }); burst(it.x, it.y, '255,120,90');
+        say(it.q);
+      }
+      return;
+    }
+  }
+  cv.addEventListener('pointerdown', tap);
+  btn.addEventListener('click', start);
+
+  function draw() {
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#2a1618'); g.addColorStop(1, '#6b3a34');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(239,231,220,.6)'; stars.forEach(s => { ctx.beginPath(); ctx.arc(s[0], s[1], s[2], 0, 6.283); ctx.fill(); });
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    items.forEach(it => {
+      ctx.save(); ctx.translate(it.x, it.y); ctx.rotate(Math.sin(it.rot) * 0.35);
+      if (it.gold) { const gg = ctx.createRadialGradient(0, 0, 0, 0, 0, 44); gg.addColorStop(0, 'rgba(255,225,150,.7)'); gg.addColorStop(1, 'rgba(255,225,150,0)'); ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(0, 0, 44, 0, 6.283); ctx.fill(); }
+      ctx.font = '40px serif'; ctx.fillText(it.e, 0, 0); ctx.restore();
+    });
+    bits.forEach(p => { ctx.fillStyle = `rgba(${p.c},${Math.max(0, 1 - p.life / .6).toFixed(2)})`; ctx.beginPath(); ctx.arc(p.x, p.y, 2.4, 0, 6.283); ctx.fill(); });
+    pops.forEach(p => { ctx.globalAlpha = Math.max(0, 1 - p.life / .9); ctx.fillStyle = p.c; ctx.font = '700 22px Fraunces, serif'; ctx.fillText(p.t, p.x, p.y - p.life * 50); ctx.globalAlpha = 1; });
+    if (flash > 0) { ctx.fillStyle = `rgba(255,70,40,${(flash * .28).toFixed(2)})`; ctx.fillRect(0, 0, W, H); }
+    ctx.textAlign = 'left'; ctx.fillStyle = '#fbe9b7'; ctx.font = '600 18px Fraunces, serif'; ctx.fillText('Score ' + score, 14, 22);
+    ctx.textAlign = 'right'; ctx.fillText(Math.ceil(left) + 's', W - 14, 22);
+    if (combo >= 2) { ctx.textAlign = 'center'; ctx.fillStyle = '#ffd37a'; ctx.fillText(combo + 'x combo', W / 2, 22); }
+    if (state === 'idle') { ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(251,233,183,.9)'; ctx.font = 'italic 22px Fraunces, serif'; ctx.fillText('🍮  🥮  🍬  ⚛️', W / 2, H / 2 - 10); ctx.font = '13px "Space Mono", monospace'; ctx.fillText('good: sweets, sleep, hugs  ·  bad: overthinking, Mondays', W / 2, H / 2 + 28); }
+  }
+  function loop(now) {
+    if (state !== 'play') return;
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    left -= dt; spawn -= dt; flash = Math.max(0, flash - dt * 3);
+    if (spawn <= 0) { spawnItem(); spawn = 0.7 - Math.min(.35, (30 - left) / 30 * .35); }
+    items.forEach(it => { it.y += it.vy * dt; it.x += it.vx * dt; it.rot += it.vr * dt; });
+    items = items.filter(it => it.y < H + 40);
+    bits.forEach(p => { p.life += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= .95; p.vy *= .95; }); bits = bits.filter(p => p.life < .6);
+    pops.forEach(p => p.life += dt); pops = pops.filter(p => p.life < .9);
+    draw();
+    if (left <= 0) { left = 0; end(); return; }
+    requestAnimationFrame(loop);
+  }
+  draw();
+})();
+</script>
+
 
 <!-- ══ SHARED FRIENDS & FAMILY WISH WALL (FIREBASE FIRESTORE) ══ -->
 <script type="module">
@@ -7641,6 +8082,123 @@ buildBalloons();
   }
 
   initWishWallFirebase();
+</script>
+
+<style>
+/* ══ AWARD GLOW-UP ══ */
+.aw-bulbs{position:absolute;inset:7px;z-index:7;pointer-events:none;border-radius:12px;border:6px dotted #ffe08a;opacity:.9;animation:awBulb 1s steps(2) infinite;filter:drop-shadow(0 0 5px #ffd36b)}
+@keyframes awBulb{50%{border-color:#ff9a5a;opacity:.6}}
+.aw-rays{position:absolute;left:50%;top:50%;width:640px;height:640px;margin:-320px 0 0 -320px;z-index:2;pointer-events:none;opacity:0;transition:opacity 1.4s;background:repeating-conic-gradient(rgba(255,224,138,.22) 0 7deg,transparent 7deg 18deg);-webkit-mask:radial-gradient(circle,#000 20%,transparent 70%);mask:radial-gradient(circle,#000 20%,transparent 70%);animation:ugSpin 18s linear infinite}
+.aw-stage.live .aw-rays{opacity:1}
+.aw-cert::before{content:'';position:absolute;top:0;bottom:0;width:60px;left:-100px;z-index:2;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg)}
+.aw-cert.show::before{animation:awGloss 3.6s 4.6s ease-in-out infinite}
+@keyframes awGloss{0%{left:-100px}40%,100%{left:120%}}
+.aw-balloon{position:absolute;bottom:-50px;z-index:5;pointer-events:none;font-size:26px;animation:awRise 7s linear forwards}
+@keyframes awRise{to{transform:translateY(-640px) translateX(var(--sw,20px)) rotate(12deg);opacity:0}}
+.aw-dots{display:flex;gap:.45rem;justify-content:center;margin:.2rem 0 1rem;font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;align-items:center;color:#88736c}
+.aw-dots i{width:14px;height:14px;border-radius:50%;border:2px solid #c9943a;transition:all .4s}
+.aw-dots i.on{background:radial-gradient(circle at 35% 30%,#fbe9b7,#c9943a);box-shadow:0 0 10px #ffd36b;transform:scale(1.2)}
+.aw-cert.show{cursor:pointer}
+@media (prefers-reduced-motion:reduce){.aw-bulbs,.aw-rays,.aw-cert.show::before{animation:none}}
+</style>
+<script>
+/* ══ CAPSULE MACHINE GAME LOGIC ══ */
+(function(){
+  const $ = id => document.getElementById(id);
+  const st = $('ugStage'), dome = $('gcDome'), crank = $('gcCrank'), cap = $('gcCap'), fill = $('ugFill'), msg = $('ugMsg'), btn = $('ugBtn');
+  if (!st || !crank) return;
+  const GIFTS = [
+    ['💌','One Wish Pass','Redeemable for one honest favor, no questions asked.'],
+    ['🍮','Sweet Tooth Voucher','One dessert of your choice, fully funded by Your People.'],
+    ['🌌','A Star With Your Name','Somewhere in Quark Galaxy, a tiny star is glowing for you.'],
+    ['🫂','Unlimited Hug Coupon','Valid forever. No expiry, no limit, no terms.'],
+    ['🦋','A Brand New Chapter','Soft mornings, loud laughs and people who show up.'],
+    ['🌙','Late-Night Talk Pass','One long heart-to-heart whenever you need it, snacks included.']
+  ];
+  const COLORS = ['#ff6b6b','#6ec6ff','#ffd35a','#8be28b','#c79bff','#ff9a5a','#ff8fb1'];
+  const MSG = ['turn the crank · 3 turns to go','2 turns to go…','last turn!','a capsule dropped! tap to twist it open'];
+  let n = 0, last = -1, turns = 0; const TOTAL = 4;
+  COLORS.concat(COLORS.slice(0,3)).forEach((c,i)=>{
+    const b = document.createElement('span'); b.className='gc-ball';
+    const a = (i/10)*6.283, r = 45 + (i%3)*22;
+    b.style.cssText = `--c:${c};left:${100+Math.cos(a)*r-21}px;top:${118+Math.sin(a)*r*.6-21}px;--d:${(1.4+Math.random()*1.2).toFixed(2)}s;--dl:-${(Math.random()*2).toFixed(2)}s;--mx:${(Math.random()*30-15).toFixed(0)}px;--my:${(Math.random()*24-12).toFixed(0)}px;--rt:${(Math.random()*160-80).toFixed(0)}deg`;
+    dome.appendChild(b);
+  });
+  function bits(){
+    const r = st.getBoundingClientRect();
+    ['🎊','✨','⭐','💛','🌸'].forEach(c=>{
+      const s = document.createElement('span'); s.className='ug-bit'; s.textContent=c;
+      s.style.left=(r.width/2-8)+'px'; s.style.top=(r.height*.55)+'px';
+      s.style.setProperty('--dx',((Math.random()-.5)*260)+'px'); s.style.setProperty('--dy',((Math.random()-.9)*220)+'px'); s.style.setProperty('--r',((Math.random()-.5)*540)+'deg');
+      st.appendChild(s); setTimeout(()=>s.remove(),950);
+    });
+  }
+  function turn(){
+    if (turns >= 3) return; turns++; n++;
+    crank.style.setProperty('--rot', (turns*120)+'deg');
+    dome.classList.add('mix'); setTimeout(()=>dome.classList.remove('mix'), 900);
+    try{playMusicBoxNote(330+turns*90,.4,.06);}catch(e){} if(navigator.vibrate) navigator.vibrate(25);
+    fill.style.width=(n/TOTAL*100)+'%'; msg.textContent=MSG[turns];
+    if (turns === 3) {
+      crank.disabled = true;
+      cap.style.setProperty('--c', COLORS[Math.floor(Math.random()*COLORS.length)]);
+      setTimeout(()=>{ cap.classList.add('drop'); try{playMusicBoxNote(698.46,.6,.08);}catch(e){}; setTimeout(()=>cap.classList.add('ready'),900); }, 800);
+    }
+  }
+  function openCap(){
+    if (turns < 3 || n >= TOTAL || !cap.classList.contains('drop')) return;
+    n = TOTAL; fill.style.width='100%'; msg.textContent='POP!';
+    let k; do { k = Math.floor(Math.random()*GIFTS.length); } while (k === last);
+    last = k; const g = GIFTS[k];
+    $('ugEmoji').textContent=g[0]; $('ugTitle').textContent=g[1]; $('ugText').textContent=g[2]; $('gcIn').textContent=g[0];
+    cap.classList.remove('ready'); cap.classList.add('open'); bits();
+    setTimeout(()=>{ st.classList.add('done');
+      if (typeof launchConfetti==='function') launchConfetti();
+      try{[523.25,659.25,783.99,1046.5].forEach((f,i)=>setTimeout(()=>playMusicBoxNote(f,1.2,.09),i*130));}catch(e){}
+      msg.textContent='🎁 surprise unlocked, Riona!'; btn.style.display='inline-block';
+    }, 1100);
+  }
+  function reset(){
+    n=0; turns=0; fill.style.width=0; msg.textContent=MSG[0]; btn.style.display='none';
+    st.classList.remove('done'); cap.className='gc-cap'; crank.disabled=false; crank.style.setProperty('--rot','0deg');
+    st.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  msg.textContent = MSG[0];
+  crank.addEventListener('click', turn);
+  cap.addEventListener('click', openCap);
+  cap.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openCap(); } });
+  btn.addEventListener('click', reset);
+})();
+
+/* ══ AWARD GLOW-UP LOGIC ══ */
+(function(){
+  const st = document.getElementById('awStage'); if (!st || typeof AWARDS === 'undefined') return;
+  const b = document.createElement('div'); b.className = 'aw-bulbs'; st.appendChild(b);
+  const r = document.createElement('div'); r.className = 'aw-rays'; st.appendChild(r);
+  const dots = document.createElement('div'); dots.className = 'aw-dots'; dots.id = 'awDots';
+  dots.innerHTML = '<span>awards won</span>' + AWARDS.map(() => '<i></i>').join('');
+  document.querySelector('#awardSection .aw-btns').before(dots);
+  const seen = new Set();
+  const orig = awRender;
+  awRender = function(){
+    orig(); seen.add(awIdx);
+    dots.querySelectorAll('i').forEach((d,i) => d.classList.toggle('on', seen.has(i)));
+    for (let i = 0; i < 7; i++) setTimeout(() => {
+      const s = document.createElement('span'); s.className = 'aw-balloon';
+      s.textContent = ['🎈','🎈','✨','🌸'][i % 4];
+      s.style.left = (5 + Math.random()*88) + '%'; s.style.setProperty('--sw', (Math.random()*60-30) + 'px');
+      st.appendChild(s); setTimeout(() => s.remove(), 7200);
+    }, i * 350 + 3800);
+  };
+  document.getElementById('awCert').addEventListener('click', () => {
+    if (typeof launchConfetti === 'function') launchConfetti();
+    try { awFanfare(); } catch(e){}
+  });
+})();
+</script>
+<script>
+try{history.scrollRestoration='manual';}catch(e){}
+(function(){const t=()=>window.scrollTo(0,0);t();addEventListener('load',()=>{t();setTimeout(t,60);setTimeout(t,400);});addEventListener('pageshow',t);addEventListener('beforeunload',t);})();
 </script>
 </body>
 </html>
